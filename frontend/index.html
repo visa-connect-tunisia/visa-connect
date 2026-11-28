@@ -7,6 +7,9 @@
   <meta name="theme-color" content="#101D35">
   <title>VISA CONNECT</title>
   <style>
+    html {
+  scroll-behavior: smooth;
+    }
     :root {
       --navy: #101D35;
       --gold: #D7B978;
@@ -135,10 +138,9 @@ nav a:hover::after {
   font-weight: bold;
   transition: transform .3s ease, box-shadow .3s ease;
 }
-
 .btn:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(215,185,120,.3);
+  box-shadow: 0 10px 25px rgba(215, 185, 120, 0.35);
 }
 
 @keyframes fadeUp {
@@ -218,7 +220,18 @@ nav a:hover::after {
       border-radius: 9px;
       border-bottom: 3px solid var(--gold);
     }
+.service,
+.destination,
+.step {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
 
+.service:hover,
+.destination:hover,
+.step:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(16, 29, 53, 0.15);
+}
     .icon {
       font-size: 32px;
       margin-bottom: 12px;
@@ -263,7 +276,16 @@ nav a:hover::after {
     footer p {
       margin: 5px 0;
     }
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
 
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
   </style>
 </head>
 
@@ -586,6 +608,25 @@ document.getElementById("visaForm").addEventListener("submit", function(event) {
         .catch(error => console.error("PWA error:", error));
     });
   }
+  const elements = document.querySelectorAll(
+  ".service, .destination, .step, .section h2, .subtitle"
+);
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+elements.forEach(element => {
+  element.classList.add("reveal");
+  observer.observe(element);
+});
 </script>
 
 </body>
