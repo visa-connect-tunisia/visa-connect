@@ -30,17 +30,26 @@ header {
   border-bottom: 1px solid rgba(215,185,120,0.25);
   box-shadow: 0 5px 25px rgba(0,0,0,0.12);
 }
+
 .logo img {
   height: 95px !important;
   width: auto;
   max-width: none;
   object-fit: contain;
+  display: block;
+  background-color: #101D35;
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
   border-radius: 0 !important;
+  margin: 0;
   transition: transform .35s ease;
 }
+
+.logo img:hover {
+  transform: scale(1.04);
+}
+
 
 .logo img:hover {
   transform: scale(1.06);
