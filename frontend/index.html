@@ -774,10 +774,10 @@ if (visaForm) {
     status.textContent = "";
 
     try {
-      const response = await fetch("./frontend/api/submit-consultation.php", {
-        method: "POST",
-        body: new FormData(visaForm)
-      });
+const response = await fetch("./api/submit-consultation.php", {
+  method: "POST",
+  body: new FormData(visaForm)
+});
 
       const result = await response.json();
 
