@@ -8,10 +8,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const healthRoute = require("./routes/health");
+const healthRoute = require("./Backend/routes/health");
 
 app.use("/api/health", healthRoute);
-const clientsRoute = require("./routes/clients");
+const clientsRoute = require("./Backend/routes/clients");
 app.use("/api/clients", clientsRoute);
 
 app.get("/", (req, res) => {
