@@ -10,11 +10,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Connexion à la base de données privée
-require_once dirname(__DIR__, 2) . '/private/config.php';
+require_once dirname(__DIR__, 3) . '/private/config.php';
 
 // Dossier privé de stockage des passeports
-$uploadDir = dirname(__DIR__, 2) . '/private/passeports/';
-
+$uploadDir = dirname(__DIR__, 3) . '/private/passeports/';
 $allowedTypes = [
     'application/pdf' => 'pdf',
     'image/jpeg' => 'jpg',
