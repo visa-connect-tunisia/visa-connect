@@ -592,59 +592,144 @@ nav a:hover::after {
     Présentez-nous votre projet de voyage. Notre équipe vous recontactera.
   </p>
 
-  <form id="visaForm" style="max-width:650px;margin:auto;text-align:left;">
-    <label for="nom">Nom et prénom *</label>
-    <input type="text" id="nom" required
+  <form id="visaForm" enctype="multipart/form-data"
+    style="max-width:650px;margin:auto;text-align:left;">
+
+    <label for="full_name">Nom et prénom *</label>
+    <input type="text" id="full_name" name="full_name" required
       placeholder="Votre nom et prénom"
       style="width:100%;padding:13px;margin:8px 0 18px;border:1px solid #ccc;border-radius:5px;">
 
-    <label for="telephone">Téléphone *</label>
-    <input type="tel" id="telephone" required
-      placeholder="+216 ..."
+    <label for="nationality">Nationalité *</label>
+    <input type="text" id="nationality" name="nationality"
+      list="nationalityList" required autocomplete="off"
+      placeholder="Commencez à saisir votre nationalité"
+      style="width:100%;padding:13px;margin:8px 0 18px;border:1px solid #ccc;border-radius:5px;">
+
+    <datalist id="nationalityList">
+      <option value="Tunisienne">
+      <option value="Algérienne">
+      <option value="Marocaine">
+      <option value="Libyenne">
+      <option value="Égyptienne">
+      <option value="Française">
+      <option value="Italienne">
+      <option value="Allemande">
+      <option value="Espagnole">
+      <option value="Britannique">
+      <option value="Américaine">
+      <option value="Canadienne">
+      <option value="Turque">
+      <option value="Saoudienne">
+      <option value="Émiratie">
+      <option value="Autre">
+    </datalist>
+
+    <label for="birth_date">Date de naissance *</label>
+    <input type="date" id="birth_date" name="birth_date" required
       style="width:100%;padding:13px;margin:8px 0 18px;border:1px solid #ccc;border-radius:5px;">
 
     <label for="destination">Destination souhaitée *</label>
-    <select id="destination" required
-      style="width:100%;padding:13px;margin:8px 0 18px;border:1px solid #ccc;border-radius:5px;">
-      <option value="">Choisir une destination</option>
-      <option>Schengen</option>
-      <option>Canada</option>
-      <option>Royaume-Uni</option>
-      <option>États-Unis</option>
-      <option>Turquie</option>
-      <option>Autre destination</option>
-    </select>
-
-    <label for="typeVisa">Type de visa *</label>
-    <select id="typeVisa" required
-      style="width:100%;padding:13px;margin:8px 0 18px;border:1px solid #ccc;border-radius:5px;">
-      <option value="">Choisir le type de visa</option>
-      <option>Tourisme</option>
-      <option>Visite familiale ou amicale</option>
-      <option>Affaires</option>
-      <option>Études</option>
-      <option>Travail</option>
-      <option>Autre</option>
-    </select>
-
-    <label for="dateVoyage">Date approximative du voyage</label>
-    <input type="date" id="dateVoyage"
+    <input type="text" id="destination" name="destination"
+      list="destinationList" required autocomplete="off"
+      placeholder="Rechercher un pays de destination"
       style="width:100%;padding:13px;margin:8px 0 18px;border:1px solid #ccc;border-radius:5px;">
 
-    <label for="message">Votre message</label>
-    <textarea id="message" rows="4"
-      placeholder="Décrivez brièvement votre projet..."
-      style="width:100%;padding:13px;margin:8px 0 18px;border:1px solid #ccc;border-radius:5px;"></textarea>
+    <datalist id="destinationList">
+      <option value="Afrique — Afrique du Sud">
+      <option value="Afrique — Algérie">
+      <option value="Afrique — Égypte">
+      <option value="Afrique — Maroc">
+      <option value="Afrique — Tunisie">
+      <option value="Afrique — Sénégal">
+      <option value="Afrique — Côte d'Ivoire">
+      <option value="Afrique — Kenya">
+      <option value="Afrique — Maurice">
+      <option value="Afrique — Seychelles">
+
+      <option value="Amérique — États-Unis">
+      <option value="Amérique — Canada">
+      <option value="Amérique — Brésil">
+      <option value="Amérique — Mexique">
+      <option value="Amérique — Argentine">
+
+      <option value="Asie — Chine">
+      <option value="Asie — Japon">
+      <option value="Asie — Thaïlande">
+      <option value="Asie — Turquie">
+      <option value="Asie — Inde">
+      <option value="Asie — Émirats arabes unis">
+      <option value="Asie — Arabie saoudite">
+      <option value="Asie — Corée du Sud">
+      <option value="Asie — Indonésie">
+      <option value="Asie — Malaisie">
+      <option value="Asie — Qatar">
+
+      <option value="Europe — Allemagne">
+      <option value="Europe — Belgique">
+      <option value="Europe — Espagne">
+      <option value="Europe — France">
+      <option value="Europe — Italie">
+      <option value="Europe — Pays-Bas">
+      <option value="Europe — Portugal">
+      <option value="Europe — Royaume-Uni">
+      <option value="Europe — Suisse">
+      <option value="Europe — Autriche">
+      <option value="Europe — Grèce">
+      <option value="Europe — Suède">
+      <option value="Europe — Norvège">
+      <option value="Europe — Danemark">
+      <option value="Europe — Pologne">
+
+      <option value="Océanie — Australie">
+      <option value="Océanie — Nouvelle-Zélande">
+    </datalist>
+
+    <label for="travel_start_date">Date prévue de début du voyage *</label>
+    <input type="date" id="travel_start_date" name="travel_start_date" required
+      style="width:100%;padding:13px;margin:8px 0 18px;border:1px solid #ccc;border-radius:5px;">
+
+    <label for="travel_end_date">Date prévue de fin du voyage *</label>
+    <input type="date" id="travel_end_date" name="travel_end_date" required
+      style="width:100%;padding:13px;margin:8px 0 18px;border:1px solid #ccc;border-radius:5px;">
+
+    <label for="passport_number">Numéro de passeport</label>
+    <input type="text" id="passport_number" name="passport_number"
+      placeholder="Numéro figurant sur votre passeport"
+      style="width:100%;padding:13px;margin:8px 0 18px;border:1px solid #ccc;border-radius:5px;">
+
+    <label for="passport_file">Copie du passeport (photo ou PDF)</label>
+    <input type="file" id="passport_file" name="passport_file"
+      accept=".pdf,.jpg,.jpeg,.png,.webp"
+      style="width:100%;padding:13px;margin:8px 0 18px;border:1px solid #ccc;border-radius:5px;">
+
+    <label for="passport_expiry_date">Date d'expiration du passeport</label>
+    <input type="date" id="passport_expiry_date" name="passport_expiry_date"
+      style="width:100%;padding:13px;margin:8px 0 18px;border:1px solid #ccc;border-radius:5px;">
+
+    <label for="phone">Téléphone avec indicatif international *</label>
+    <input type="tel" id="phone" name="phone" required
+      placeholder="Exemple : +216  XX XXX XXX"
+      style="width:100%;padding:13px;margin:8px 0 18px;border:1px solid #ccc;border-radius:5px;">
+
+    <label for="email">Adresse e-mail *</label>
+    <input type="email" id="email" name="email" required
+      placeholder="exemple@email.com"
+      style="width:100%;padding:13px;margin:8px 0 18px;border:1px solid #ccc;border-radius:5px;">
 
     <p style="font-size:13px;color:#667085;margin-bottom:18px;">
-      Les informations saisies seront transmises à VISA CONNECT via WhatsApp.
-      Ne communiquez aucun numéro de passeport ni document bancaire.
+      Vos informations et documents sont recueillis par VISA CONNECT
+      uniquement dans le cadre du traitement de votre demande d'accompagnement.
     </p>
+
+    <p id="formMessage" role="status"
+      style="font-size:14px;margin-bottom:15px;"></p>
 
     <button type="submit" class="btn"
       style="border:none;cursor:pointer;font-size:16px;">
-      Envoyer ma demande sur WhatsApp
+      Envoyer ma demande
     </button>
+
   </form>
 </section>
   
@@ -675,29 +760,46 @@ nav a:hover::after {
 
 <script>
   
-document.getElementById("visaForm").addEventListener("submit", function(event) {
-  event.preventDefault();
+const visaForm = document.getElementById("visaForm");
 
-  const nom = document.getElementById("nom").value.trim();
-  const telephone = document.getElementById("telephone").value.trim();
-  const destination = document.getElementById("destination").value;
-  const typeVisa = document.getElementById("typeVisa").value;
-  const dateVoyage = document.getElementById("dateVoyage").value;
-  const message = document.getElementById("message").value.trim();
+if (visaForm) {
+  visaForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-  const texte =
-    "Bonjour VISA CONNECT, voici ma demande :\n\n" +
-    "Nom : " + nom + "\n" +
-    "Téléphone : " + telephone + "\n" +
-    "Destination : " + destination + "\n" +
-    "Type de visa : " + typeVisa + "\n" +
-    "Date du voyage : " + (dateVoyage || "Non précisée") + "\n" +
-    "Message : " + (message || "Aucun");
+    const submitButton = visaForm.querySelector('button[type="submit"]');
+    const status = document.getElementById("formMessage");
 
-  const url = "https://wa.me/21694182441?text=" + encodeURIComponent(texte);
+    submitButton.disabled = true;
+    submitButton.textContent = "Envoi en cours...";
+    status.textContent = "";
 
-  window.open(url, "_blank");
-});
+    try {
+      const response = await fetch("./frontend/api/submit-consultation.php", {
+        method: "POST",
+        body: new FormData(visaForm)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Impossible d'enregistrer votre demande.");
+      }
+
+      status.textContent = "Votre demande a bien été enregistrée. VISA CONNECT vous recontactera prochainement.";
+      status.style.color = "green";
+
+      visaForm.reset();
+
+    } catch (error) {
+      status.textContent = error.message || "Une erreur est survenue. Veuillez réessayer.";
+      status.style.color = "red";
+
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Envoyer ma demande";
+    }
+  });
+}
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./service-worker.js")
