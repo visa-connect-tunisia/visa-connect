@@ -32,7 +32,7 @@ header {
 }
 
 .logo img {
-  heightheight: 90px !important;
+  height: 90px !important;
   width: auto;
   max-width: none;
   object-fit: contain;
@@ -45,7 +45,12 @@ header {
   margin: 0;
   transition: transform .35s ease;
 }
-
+@media (max-width: 768px) {
+  .logo img {
+    height: 60px !important;
+    max-width: 100%;
+  }
+}
 .logo img:hover {
   transform: scale(1.04);
 }
