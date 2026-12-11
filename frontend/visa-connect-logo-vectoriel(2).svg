@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="660" viewBox="0 0 2100 660" role="img" aria-labelledby="title desc">
+  <title id="title">VISA CONNECT</title>
+  <desc id="desc">Conseil, préparation et accompagnement. Votre dossier, notre expertise. Votre voyage, votre destination.</desc>
+  <rect x="0" y="0" width="2100" height="660" rx="48" fill="#10243B"/>
+  <g fill="none" stroke="#D9B875" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round">
+    <circle cx="355" cy="322" r="178"/>
+    <ellipse cx="355" cy="322" rx="83" ry="178"/>
+    <path d="M178 322H532 M205 238H505 M205 406H505 M212 505Q355 575 498 505"/>
+  </g>
+  <path d="M435 163L590 76L551 163L630 178L478 218L497 192Z" fill="#D9B875"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="174" letter-spacing="-5">
+    <text x="650" y="300" fill="#FFFFFF">VISA</text>
+    <text x="1042" y="300" fill="#D9B875">CONNECT</text>
+  </g>
+  <text x="650" y="405" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="50" font-weight="400" letter-spacing="8">CONSEIL • PRÉPARATION • ACCOMPAGNEMENT</text>
+  <path d="M650 460H2015" stroke="#D9B875" stroke-width="7"/>
+  <text x="650" y="535" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="42" font-style="italic">Votre dossier, notre expertise. Votre voyage, votre destination.</text>
+</svg>
