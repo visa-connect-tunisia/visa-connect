@@ -37,12 +37,13 @@ header {
   justify-content: center;
   overflow: visible;
 }
+
 .logo img {
-  height: 90px !important;
-  width: auto;
-  max-width: none;
-  object-fit: contain;
   display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto !important;
+  object-fit: contain;
   background: transparent;
   border: none !important;
   outline: none !important;
@@ -51,12 +52,15 @@ header {
   margin: 0;
   transition: transform .35s ease;
 }
+
 @media (max-width: 768px) {
   .logo img {
-    height: 60px !important;
-    max-width: 100%;
+    width: 100%;
+    max-width: 420px;
+    height: auto !important;
   }
 }
+
 .logo img:hover {
   transform: scale(1.04);
 }
