@@ -18,7 +18,7 @@
     <text x="1042" y="300" fill="#D9B875">CONNECT</text>
   </g>
 
-  <text x="650" y="405" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="400" letter-spacing="3">CONSEIL • PRÉPARATION • ACCOMPAGNEMENT</text>
+  <text x="650" y="405" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="400" letter-spacing="1">CONSEIL • PRÉPARATION • ACCOMPAGNEMENT</text>
 
   <path d="M650 460H2015" stroke="#D9B875" stroke-width="7"/>
 
