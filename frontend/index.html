@@ -15,6 +15,7 @@
       --gold: #D7B978;
       --gray: #F4F6F9;
     }
+
 header {
   position: sticky;
   top: 0;
@@ -22,53 +23,42 @@ header {
   background: rgba(27, 45, 75, 0.97);
   backdrop-filter: blur(14px);
   color: white;
-  padding: 8px 7%;
+  padding: 12px 5%;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 25px;
+  justify-content: center;
+  gap: 12px;
   border-bottom: 1px solid rgba(215,185,120,0.25);
   box-shadow: 0 5px 25px rgba(0,0,0,0.12);
 }
+
 .logo {
   width: 100%;
-  max-width: 100%;
   display: flex;
   justify-content: center;
+  align-items: center;
   overflow: visible;
 }
 
 .logo img {
   display: block;
   width: 100%;
-  max-width: 520px;
-  height: auto !important;
+  max-width: 700px;
+  height: auto;
   object-fit: contain;
-  background: transparent;
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
   margin: 0;
-  transition: transform .35s ease;
-}
-
-@media (max-width: 768px) {
-  .logo img {
-    width: 100%;
-    max-width: 420px;
-    height: auto !important;
-  }
-}
-
-.logo img:hover {
-  transform: scale(1.04);
+  border: none;
+  box-shadow: none;
+  background: transparent;
 }
 
 nav {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 27px;
+  justify-content: center;
+  gap: 15px 27px;
   flex-wrap: wrap;
 }
 
@@ -183,10 +173,6 @@ nav a:hover::after {
     padding: 8px 5%;
     flex-direction: column;
     gap: 12px;
-  }
-
-  .logo img {
-    height: 56px !important;
   }
 
   nav {
