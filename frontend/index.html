@@ -623,6 +623,28 @@ nav .dropdown-menu a:hover {
   color: var(--gold);
 }
 
+/* ADAPTATION DU MENU SUR MOBILE */
+@media (max-width: 600px) {
+  .dropdown {
+    position: relative;
+  }
+
+  .dropdown-menu {
+    left: auto;
+    right: 0;
+    width: min(280px, calc(100vw - 28px));
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  nav .dropdown-menu a {
+    white-space: normal;
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 12px 14px;
+  }
+}
+
   </style>
 </head>
 
