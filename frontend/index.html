@@ -424,6 +424,44 @@ nav a.nav-cta { display: none; }
   font-size: 20px;
   margin: 0 auto 18px;
 }
+    .whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1100;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.whatsapp-float:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+.whatsapp-float svg { width: 30px; height: 30px; fill: #fff; }
+
+@media (max-width: 600px) {
+  .whatsapp-float { right: 14px; bottom: 14px; width: 54px; height: 54px; }
+}
+    </script>
+
+<a class="whatsapp-float"
+   href="https://wa.me/21694182441?text=..."
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contacter VISA CONNECT sur WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="..."/>
+  </svg>
+</a>
+
+</body>
+</html>
   </style>
 </head>
 
