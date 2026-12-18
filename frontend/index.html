@@ -448,11 +448,49 @@ nav a.nav-cta { display: none; }
 @media (max-width: 600px) {
   .whatsapp-float { right: 14px; bottom: 14px; width: 54px; height: 54px; }
 }
-   
+ /* BARRE D'INFORMATION VISA CONNECT */
+.top-info-bar {
+  background: #101D35;
+  color: #FFFFFF;
+  padding: 10px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  border-bottom: 1px solid rgba(215,185,120,0.35);
+  font-size: 14px;
+}
+
+.top-info-bar a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.top-info-bar a:hover {
+  color: #D7B978;
+}
+
+@media (max-width: 600px) {
+  .top-info-bar {
+    padding: 9px 3%;
+    gap: 7px 14px;
+    font-size: 11px;
+  }
+}  
   </style>
 </head>
 
 <body>
+
+<div class="top-info-bar">
+  <span>Grand Tunis – Intervention dans toute la Tunisie</span>
+  <a href="tel:+21629317169">Téléphone : 29 317 169</a>
+  <a href="https://wa.me/21694182441" target="_blank" rel="noopener noreferrer">
+    WhatsApp : 94 182 441
+  </a>
+</div>
 
 <header>
   <div class="logo">
