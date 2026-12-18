@@ -95,10 +95,7 @@ nav a:hover::after {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-    linear-gradient(110deg, rgba(9,20,39,.94), rgba(16,29,53,.72)),
-    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85")
-    center / cover no-repeat;
+  background: #101D35;
   color: white;
   min-height: 590px;
   padding: 125px 7%;
@@ -108,7 +105,47 @@ nav a:hover::after {
   justify-content: center;
   text-align: center;
 }
+/* DIAPORAMA PHOTOGRAPHIQUE VISA CONNECT */
 
+.hero-slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #101D35;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.hero-slide.active {
+  opacity: 1;
+}
+
+.hero-slideshow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(9,20,39,.82),
+    rgba(16,29,53,.60)
+  );
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .hero-slide {
+    background-position: center center;
+  }
+}
 .hero::after {
   content: "";
   position: absolute;
@@ -717,7 +754,27 @@ nav .dropdown-menu a:hover {
 <main>
 
   <section class="hero" id="accueil">
-    <div class="tag">VOTRE PARTENAIRE VOYAGE</div>
+
+  <div class="hero-slideshow" aria-hidden="true">
+
+    <div class="hero-slide active"
+         style="background-image:url('images/consultation.webp')"></div>
+
+    <div class="hero-slide"
+         style="background-image:url('images/preparation.webp')"></div>
+
+    <div class="hero-slide"
+         style="background-image:url('images/rendez-vous.webp')"></div>
+
+    <div class="hero-slide"
+         style="background-image:url('images/depot-dossier.webp')"></div>
+
+    <div class="hero-slide"
+         style="background-image:url('images/visa-obtenu.webp')"></div>
+
+  </div>
+
+  <div class="tag">VOTRE PARTENAIRE VOYAGE</div>
 
     <h1>Votre projet de voyage commence ici.</h1>
     <p class="slogan">L'expertise qui fait la différence dans vos démarches de voyage.</p>
@@ -1212,6 +1269,21 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 </script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const slides = document.querySelectorAll(".hero-slide");
+
+  if (slides.length < 2) return;
+
+  let current = 0;
+
+  setInterval(function () {
+    slides[current].classList.remove("active");
+    current = (current + 1) % slides.length;
+    slides[current].classList.add("active");
+  }, 5000);
+});
+  </script>
 </body>
 </html>
 
