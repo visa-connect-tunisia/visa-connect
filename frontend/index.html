@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101D35">
   <title>VISA CONNECT</title>
+
   <style>
     html {
   scroll-behavior: smooth;
@@ -478,26 +479,125 @@ nav a.nav-cta { display: none; }
     gap: 7px 14px;
     font-size: 11px;
   }
-}  
+} 
+    
+/* NOUVEL EN-TÊTE VISA CONNECT */
+
+.header-right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 17px;
+}
+
+.top-info-bar {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  font-size: 13px;
+}
+
+.info-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #FFFFFF;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.info-item svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #D7B978;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.top-info-bar a:hover {
+  color: #D7B978;
+}
+
+@media (min-width: 901px) {
+  .logo img {
+    max-width: 360px;
+  }
+
+  .header-right {
+    align-items: flex-end;
+  }
+}
+
+@media (max-width: 900px) {
+  .header-right {
+    width: 100%;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .top-info-bar {
+    justify-content: center;
+    gap: 10px 14px;
+    font-size: 12px;
+  }
+
+  .info-item {
+    white-space: normal;
+  }
+}
+
   </style>
 </head>
 
 <body>
 
-<div class="top-info-bar">
-  <span>Grand Tunis – Intervention dans toute la Tunisie</span>
-  <a href="tel:+21629317169">Téléphone : 29 317 169</a>
-  <a href="https://wa.me/21694182441" target="_blank" rel="noopener noreferrer">
-    WhatsApp : 94 182 441
-  </a>
-</div>
-
 <header>
+
   <div class="logo">
-  <img src="visa-connect-logo-vectoriel(2).svg?v=4" alt="VISA CONNECT">
+    <img src="visa-connect-logo-vectoriel(2).svg?v=4" alt="VISA CONNECT">
   </div>
 
-  <nav>
+  <div class="header-right">
+
+    <div class="top-info-bar">
+
+  <span class="info-item">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+    </svg>
+    Grand Tunis — Intervention dans toute la Tunisie
+  </span>
+
+  <a class="info-item" href="tel:+21629317169">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 1.7L7.6 9.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 1.7-.6l2.8.4a2 2 0 0 1 1.6 2.9z"/>
+    </svg>
+    29 317 169
+  </a>
+
+  <a class="info-item" href="https://wa.me/21694182441"
+     target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .2 5.3.2 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.7 1.4h.1c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.3-6.1-3.6-8.3zM12.1 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.3-.4a9.8 9.8 0 0 1-1.5-5.2c0-5.5 4.5-10 10-10 2.7 0 5.2 1 7.1 2.9a9.9 9.9 0 0 1 2.9 7.1c0 5.5-4.5 9.9-10 9.9zm5.5-7.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.3s1 2.6 1.2 2.8c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z"/>
+    </svg>
+    94 182 441
+  </a>
+
+    </div>
+
+    <nav>
     <a href="#accueil">Accueil</a>
     <a href="#apropos">Qui sommes-nous ?</a>
     <a href="#services">Services</a>
@@ -505,7 +605,9 @@ nav a.nav-cta { display: none; }
     <a href="#methode">Notre méthode</a>
     <a href="#contact">Contact</a>
     <a href="#demande" class="nav-cta">Demander une consultation</a>
-  </nav>
+     </nav>
+
+  </div>
 </header>
 
 <main>
