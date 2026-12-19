@@ -363,6 +363,21 @@ nav a:hover::after {
   color: #B89550;
 }
 /* ===== AMÉLIORATIONS ===== */
+    .mobile-consultation {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  nav a.nav-cta {
+    display: none !important;
+  }
+
+  .mobile-consultation {
+    display: flex;
+    justify-content: center;
+    margin-top: 22px;
+  }
+}
 nav a.nav-cta {
   display: inline-block;
   background: linear-gradient(135deg, #F5C542, #E6A817);
@@ -826,7 +841,9 @@ button, input, select, textarea { font-family: inherit; }
       Bénéficiez d'un accompagnement personnalisé
       dans la préparation de vos démarches de visa.
     </p>
-
+<div class="hero-actions mobile-consultation">
+  <a href="#demande" class="btn">Demander une consultation</a>
+</div>
   </section>
 
 <section class="section" id="apropos">
