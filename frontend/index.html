@@ -107,45 +107,6 @@ nav a:hover::after {
 }
 /* DIAPORAMA PHOTOGRAPHIQUE VISA CONNECT */
 
-.hero-slideshow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  background: #101D35;
-}
-
-.hero-slide {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  opacity: 0;
-  transition: opacity 1.5s ease-in-out;
-}
-
-.hero-slide.active {
-  opacity: 1;
-}
-
-.hero-slideshow::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    110deg,
-    rgba(9,20,39,.82),
-    rgba(16,29,53,.60)
-  );
-  pointer-events: none;
-}
-
-@media (max-width: 600px) {
-  .hero-slide {
-    background-position: center center;
-  }
-}
 .hero::after {
   content: "";
   position: absolute;
@@ -729,6 +690,41 @@ button, input, select, textarea { font-family: inherit; }
   font-weight: 400;
   letter-spacing: .3px;
 }
+    
+/* ===== DIAPORAMA D'ACCUEIL ===== */
+.hero-slides { position: absolute; inset: 0; z-index: -2; }
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: heroFade 30s infinite;
+}
+.hero-slide:nth-child(1) { opacity: 1; animation-delay: 0s; }
+.hero-slide:nth-child(2) { animation-delay: 6s; }
+.hero-slide:nth-child(3) { animation-delay: 12s; }
+.hero-slide:nth-child(4) { animation-delay: 18s; }
+.hero-slide:nth-child(5) { animation-delay: 24s; }
+
+@keyframes heroFade {
+  0%    { opacity: 0; }
+  3.4%  { opacity: 1; }
+  20%   { opacity: 1; }
+  23.4% { opacity: 0; }
+  100%  { opacity: 0; }
+}
+
+.hero:hover .hero-slide { animation-play-state: paused; }
+
+.hero h1, .hero p, .hero-points { text-shadow: 0 2px 12px rgba(0, 0, 0, .45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { animation: none; }
+  .hero-slide:not(:first-child) { display: none; }
+}
   </style>
 </head>
 
@@ -801,27 +797,15 @@ button, input, select, textarea { font-family: inherit; }
 <main>
 
   <section class="hero" id="accueil">
+    <div class="hero-slides" aria-hidden="true">
+      <img src="images/rendez-vous.webp" alt="" class="hero-slide">
+      <img src="images/consultation.webp" alt="" class="hero-slide" loading="lazy">
+      <img src="images/preparation.webp" alt="" class="hero-slide" loading="lazy">
+      <img src="images/depot-dossier.webp" alt="" class="hero-slide" loading="lazy">
+      <img src="images/visa-obtenu.webp" alt="" class="hero-slide" loading="lazy">
+    </div>
 
-  <div class="hero-slideshow" aria-hidden="true">
-
-    <div class="hero-slide active"
-         style="background-image:url('images/consultation.webp')"></div>
-
-    <div class="hero-slide"
-         style="background-image:url('images/preparation.webp')"></div>
-
-    <div class="hero-slide"
-         style="background-image:url('images/rendez-vous.webp')"></div>
-
-    <div class="hero-slide"
-         style="background-image:url('images/depot-dossier.webp')"></div>
-
-    <div class="hero-slide"
-         style="background-image:url('images/visa-obtenu.webp')"></div>
-
-  </div>
-
-  <div class="tag">VOTRE PARTENAIRE VOYAGE</div>
+    <div class="tag">VOTRE PARTENAIRE VOYAGE</div>
 
     <h1>Votre projet de voyage commence ici.</h1>
     <p class="slogan">L'expertise qui fait la différence dans vos démarches de visa.</p>
@@ -831,6 +815,16 @@ button, input, select, textarea { font-family: inherit; }
       dans la préparation de vos démarches de visa.
     </p>
 
+    <div class="hero-actions">
+      <a href="#demande" class="btn">Demander une consultation</a>
+      <a href="#services" class="btn btn-outline">Découvrir nos services</a>
+    </div>
+
+    <ul class="hero-points">
+      <li>100 % à distance</li>
+      <li>Conseil personnalisé</li>
+      <li>Confidentialité de vos données</li>
+    </ul>
   </section>
 
 <section class="section" id="apropos">
@@ -1258,21 +1252,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 </script>
-  <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const slides = document.querySelectorAll(".hero-slide");
-
-  if (slides.length < 2) return;
-
-  let current = 0;
-
-  setInterval(function () {
-    slides[current].classList.remove("active");
-    current = (current + 1) % slides.length;
-    slides[current].classList.add("active");
-  }, 5000);
-});
-  </script>
+  
 </body>
 </html>
 
