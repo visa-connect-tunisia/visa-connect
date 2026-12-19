@@ -447,15 +447,22 @@ nav a.nav-cta { display: none; }
   nav { width: auto; justify-content: flex-end; gap: 12px 30px; }
   nav a { font-size: 15px; }
 
-  nav a.nav-cta {
-    display: inline-block;
-    background: linear-gradient(135deg, #E8D19A, #C6A45E);
-    color: var(--navy);
-    padding: 10px 20px;
-    border-radius: 5px;
-  }
+nav a.nav-cta {
+  display: inline-block;
+  background: #D7B978;
+  color: #071F49;
+  padding: 10px 20px;
+  border: 1px solid #D7B978;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: all .3s ease;
+}
   nav a.nav-cta::after { display: none; }
-  nav a.nav-cta:hover { color: var(--navy); filter: brightness(1.08); }
+  nav a.nav-cta:hover {
+  color: #071F49;
+  background: #D7B978;
+  filter: brightness(1.08);
+}
 
   .hero { min-height: 520px; padding: 80px 7%; }
   .hero p { font-size: 20px; line-height: 1.6; }
