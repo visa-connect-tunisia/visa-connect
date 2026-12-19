@@ -708,7 +708,27 @@ nav .dropdown-menu a:hover {
     color: #071F49;
   }
 }
+/* ===== LOT 2 : typographie et accueil ===== */
+body { font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+button, input, select, textarea { font-family: inherit; }
 
+.hero h1 { font-family: Georgia, "Times New Roman", serif; text-wrap: balance; }
+.hero p { text-wrap: balance; }
+
+/* Assombrit la photo pour atténuer le texte qu'elle contient */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, rgba(9, 20, 39, .84), rgba(16, 29, 53, .66));
+  z-index: -1;
+}
+
+.hero p.slogan {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: .3px;
+}
   </style>
 </head>
 
