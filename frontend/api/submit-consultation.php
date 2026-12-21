@@ -13,9 +13,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Connexion à la base de données privée
+require_once dirname(__DIR__, 3) . '/private/config.php';
 
 try {
-require_once dirname(__DIR__, 3) . '/private/config.php';
+
     // Récupération des cinq champs du formulaire
     $fullName = trim($_POST['full_name'] ?? '');
     $phone = trim($_POST['phone'] ?? '');
@@ -24,15 +25,24 @@ require_once dirname(__DIR__, 3) . '/private/config.php';
     $message = trim($_POST['message'] ?? '');
 
     // Vérification des champs obligatoires
-    if (
-        $fullName === '' ||
-        $phone === '' ||
-        $destination === '' ||
-        $travelReason === ''
-    ) {
+    if ($fullName === '' || $phone === '' ||
+        $destination === '' || $travelReason === '') {
         throw new Exception('Veuillez remplir tous les champs obligatoires.');
     }
+    // Vérification des motifs de voyage autorisés
+    $allowedReasons = [
+        'Tourisme',
+        'Visite familiale',
+        'Affaires',
+        'Études',
+        'Travail',
+        'Transit',
+        'Autre'
+    ];
 
+    if (!in_array($travelReason, $allowedReasons, true)) {
+        throw new Exception('Motif du voyage invalide.');
+    }
     // Vérification des longueurs
     if (mb_strlen($fullName) > 150) {
         throw new Exception('Le nom et prénom sont trop longs.');
@@ -50,31 +60,50 @@ require_once dirname(__DIR__, 3) . '/private/config.php';
         throw new Exception('Le motif du voyage est invalide.');
     }
 
-    // Enregistrement de la demande
-    // Les anciennes colonnes restent intactes et reçoivent NULL
-    // lorsqu'elles ne sont pas renseignées.
+    if (mb_strlen($message) > 5000) {
+        throw new Exception('Le message ne doit pas dépasser 5000 caractères.');
+    }
+
+    // Insertion de la nouvelle demande
+    // Les anciennes données administratives restent NULL.
     $sql = "INSERT INTO consultation_requests (
         full_name,
-        phone,
+        nationality,
+        birth_date,
         destination,
         travel_reason,
-        message
+        message,
+        travel_start_date,
+        travel_end_date,
+        passport_number,
+        passport_file_path,
+        passport_expiry_date,
+        phone,
+        email
     ) VALUES (
         :full_name,
-        :phone,
+        NULL,
+        NULL,
         :destination,
         :travel_reason,
-        :message
+        :message,
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        :phone,
+        NULL
     )";
 
     $stmt = $pdo->prepare($sql);
 
     $stmt->execute([
         ':full_name' => $fullName,
-        ':phone' => $phone,
         ':destination' => $destination,
         ':travel_reason' => $travelReason,
-        ':message' => $message !== '' ? $message : null
+        ':message' => $message !== '' ? $message : null,
+        ':phone' => $phone
     ]);
 
     echo json_encode([
@@ -82,7 +111,7 @@ require_once dirname(__DIR__, 3) . '/private/config.php';
         'message' => 'Votre demande a été enregistrée avec succès.'
     ]);
 
-} catch (Throwable $e) {
+} catch (Exception $e) {
 
     error_log('VISA CONNECT : ' . $e->getMessage());
 
