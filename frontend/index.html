@@ -28,7 +28,11 @@ header{position:sticky;top:0;z-index:1000;background:#0a1427f7;color:white;borde
   color:white;
   background:var(--navy);
 }
- .hero-slides{position:absolute;inset:0;z-index:-2}.hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fade 30s infinite}.hero-slide:nth-child(1){opacity:1}.hero-slide:nth-child(2){animation-delay:6s}.hero-slide:nth-child(3){animation-delay:12s}.hero-slide:nth-child(4){animation-delay:18s}.hero-slide:nth-child(5){animation-delay:24s}@keyframes fade{0%{opacity:0}3.4%,20%{opacity:1}23.4%,100%{opacity:0}}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071020ed,#0a1427c9 60%,#0a14277a)}.hero:after{content:"";position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--gold)}.hero-content{
+ .hero-slides{position:absolute;inset:0;z-index:-2}.hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fade 30s infinite}.hero-slide:nth-child(1){
+  opacity:1;
+  animation:none;
+}
+  .hero-slide:nth-child(2){animation-delay:6s}.hero-slide:nth-child(3){animation-delay:12s}.hero-slide:nth-child(4){animation-delay:18s}.hero-slide:nth-child(5){animation-delay:24s}@keyframes fade{0%{opacity:0}3.4%,20%{opacity:1}23.4%,100%{opacity:0}}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071020ed,#0a1427c9 60%,#0a14277a)}.hero:after{content:"";position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--gold)}.hero-content{
   max-width:850px;
   padding-left:20px;
 }
