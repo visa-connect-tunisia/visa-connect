@@ -5,112 +5,76 @@ header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    echo json_encode(['success' => false, 'message' => 'Méthode non autorisée.']);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Méthode non autorisée.'
+    ]);
     exit;
 }
 
 // Connexion à la base de données privée
-require_once dirname(__DIR__, 3) . '/private/config.php';
-
-// Dossier privé de stockage des passeports
-$uploadDir = dirname(__DIR__, 3) . '/private/passeports/';
-$allowedTypes = [
-    'application/pdf' => 'pdf',
-    'image/jpeg' => 'jpg',
-    'image/png' => 'png',
-    'image/webp' => 'webp'
-];
 
 try {
+require_once dirname(__DIR__, 3) . '/private/config.php';
+    // Récupération des cinq champs du formulaire
     $fullName = trim($_POST['full_name'] ?? '');
-    $nationality = trim($_POST['nationality'] ?? '');
-    $birthDate = $_POST['birth_date'] ?? null;
-    $destination = trim($_POST['destination'] ?? '');
-    $startDate = $_POST['travel_start_date'] ?? null;
-    $endDate = $_POST['travel_end_date'] ?? null;
-    $passportNumber = trim($_POST['passport_number'] ?? '');
-    $passportExpiry = $_POST['passport_expiry_date'] ?? null;
     $phone = trim($_POST['phone'] ?? '');
-    $email = trim($_POST['email'] ?? '');
+    $destination = trim($_POST['destination'] ?? '');
+    $travelReason = trim($_POST['travel_reason'] ?? '');
+    $message = trim($_POST['message'] ?? '');
 
-    $dateFields = [
-        'Date de naissance' => $birthDate,
-        'Date de début du voyage' => $startDate,
-        'Date de fin du voyage' => $endDate,
-        'Date d'expiration du passeport' => $passportExpiry
-    ];
-
-    foreach ($dateFields as $label => $date) {
-        if ($date !== null && $date !== '') {
-            $d = DateTime::createFromFormat('Y-m-d', $date);
-            if (!$d || $d->format('Y-m-d') !== $date) {
-                throw new Exception($label . ' invalide.');
-            }
-        }
+    // Vérification des champs obligatoires
+    if (
+        $fullName === '' ||
+        $phone === '' ||
+        $destination === '' ||
+        $travelReason === ''
+    ) {
+        throw new Exception('Veuillez remplir tous les champs obligatoires.');
     }
 
-    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        throw new Exception('Adresse e-mail invalide.');
+    // Vérification des longueurs
+    if (mb_strlen($fullName) > 150) {
+        throw new Exception('Le nom et prénom sont trop longs.');
     }
 
-    $passportPath = null;
-
-    if (isset($_FILES['passport_file']) &&
-        $_FILES['passport_file']['error'] !== UPLOAD_ERR_NO_FILE) {
-
-        if ($_FILES['passport_file']['error'] !== UPLOAD_ERR_OK) {
-            throw new Exception('Erreur lors du téléchargement du passeport.');
-        }
-
-        if ($_FILES['passport_file']['size'] > 5 * 1024 * 1024) {
-            throw new Exception('Le fichier ne doit pas dépasser 5 Mo.');
-        }
-
-        $finfo = new finfo(FILEINFO_MIME_TYPE);
-        $mime = $finfo->file($_FILES['passport_file']['tmp_name']);
-
-        if (!isset($allowedTypes[$mime])) {
-            throw new Exception('Format accepté : PDF, JPG, PNG ou WEBP.');
-        }
-
-        if (!is_dir($uploadDir) || !is_writable($uploadDir)) {
-            throw new Exception('Le stockage des documents est indisponible.');
-        }
-
-        $fileName = bin2hex(random_bytes(16)) . '.' . $allowedTypes[$mime];
-        $target = $uploadDir . $fileName;
-
-        if (!move_uploaded_file($_FILES['passport_file']['tmp_name'], $target)) {
-            throw new Exception('Impossible de sauvegarder le passeport.');
-        }
-
-        $passportPath = 'passeports/' . $fileName;
+    if (mb_strlen($phone) > 30) {
+        throw new Exception('Le numéro de téléphone est trop long.');
     }
 
+    if (mb_strlen($destination) > 100) {
+        throw new Exception('La destination est trop longue.');
+    }
+
+    if (mb_strlen($travelReason) > 100) {
+        throw new Exception('Le motif du voyage est invalide.');
+    }
+
+    // Enregistrement de la demande
+    // Les anciennes colonnes restent intactes et reçoivent NULL
+    // lorsqu'elles ne sont pas renseignées.
     $sql = "INSERT INTO consultation_requests (
-        full_name, nationality, birth_date, destination,
-        travel_start_date, travel_end_date, passport_number,
-        passport_file_path, passport_expiry_date, phone, email
+        full_name,
+        phone,
+        destination,
+        travel_reason,
+        message
     ) VALUES (
-        :full_name, :nationality, :birth_date, :destination,
-        :travel_start_date, :travel_end_date, :passport_number,
-        :passport_file_path, :passport_expiry_date, :phone, :email
+        :full_name,
+        :phone,
+        :destination,
+        :travel_reason,
+        :message
     )";
 
     $stmt = $pdo->prepare($sql);
 
     $stmt->execute([
-        ':full_name' => $fullName ?: null,
-        ':nationality' => $nationality ?: null,
-        ':birth_date' => $birthDate ?: null,
-        ':destination' => $destination ?: null,
-        ':travel_start_date' => $startDate ?: null,
-        ':travel_end_date' => $endDate ?: null,
-        ':passport_number' => $passportNumber ?: null,
-        ':passport_file_path' => $passportPath,
-        ':passport_expiry_date' => $passportExpiry ?: null,
-        ':phone' => $phone ?: null,
-        ':email' => $email ?: null
+        ':full_name' => $fullName,
+        ':phone' => $phone,
+        ':destination' => $destination,
+        ':travel_reason' => $travelReason,
+        ':message' => $message !== '' ? $message : null
     ]);
 
     echo json_encode([
@@ -118,17 +82,14 @@ try {
         'message' => 'Votre demande a été enregistrée avec succès.'
     ]);
 
-} catch (Exception $e) {
-    if (isset($target) && is_file($target)) {
-        unlink($target);
-    }
+} catch (Throwable $e) {
 
     error_log('VISA CONNECT : ' . $e->getMessage());
 
     http_response_code(400);
+
     echo json_encode([
         'success' => false,
         'message' => $e->getMessage()
     ]);
 }
-
