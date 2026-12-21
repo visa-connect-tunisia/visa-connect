@@ -210,7 +210,31 @@ nav .nav-cta{
 .trust{background:#f5f2ea;border-bottom:1px solid #e9e1d1}.trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:20px 0}.trust-row div{text-align:center;color:var(--navy);font-weight:700;font-size:.9rem}.trust-row span{color:#98763b;margin-right:8px}
 .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}.about-panel{padding:38px;border-radius:16px;background:var(--navy);color:white;box-shadow:var(--shadow)}.about-panel .eyebrow{color:var(--gold2)}.about-panel h2{font:600 2.25rem/1.18 Georgia,serif;margin:15px 0}.about-panel p{color:#d9e0ea}.about-copy h3{color:var(--navy);font:600 1.55rem Georgia,serif}.about-copy p{color:var(--muted)}.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px 15px;padding:0;list-style:none}.checks li:before{content:"✓";color:#98763b;font-weight:bold;margin-right:9px}
 .soft{background:var(--paper)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card,.service-card,.destination,.step{padding:25px 22px;border:1px solid var(--line);border-radius:13px;background:white;transition:.28s}.card:hover,.service-card:hover,.destination:hover,.step:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--gold)}.ico{display:grid;place-items:center;width:48px;height:48px;margin-bottom:16px;border-radius:12px;background:#f5f0e5;color:#98763b;font-size:1.4rem}.card h3,.service-card h3,.destination h3,.step h3{color:var(--navy);font-size:1.05rem;margin:0 0 8px}.card p,.service-card p,.destination p,.step p{color:var(--muted);font-size:.91rem;margin:0}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service-card{min-height:205px}.service-card p{margin-bottom:16px}.service-card a{color:#98763b;font-weight:800;text-decoration:none;font-size:.88rem}.destinations{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.destination{display:flex;gap:14px}.destination .ico{flex:0 0 48px;margin:0}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.number{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold2);font-weight:bold;margin-bottom:15px}
-.consultation{background:linear-gradient(#f7f8fa,white)}.form-shell{max-width:850px;margin:auto;padding:clamp(20px,5vw,44px);border:1px solid var(--line);border-radius:17px;background:white;box-shadow:var(--shadow)}.form-intro{text-align:center;color:var(--muted)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;color:var(--navy);font-size:.88rem;font-weight:750;margin-bottom:7px}.field input{width:100%;min-height:47px;padding:10px 12px;border:1px solid #d6dce5;border-radius:7px;background:#fcfcfd}.field input:focus{outline:2px solid #d7b97866;border-color:#b89550}.form-note{color:var(--muted);font-size:.82rem;margin:18px 0}.contact{padding:65px 0;background:var(--navy);color:white;text-align:center}.contact h2{font:600 clamp(2rem,4vw,2.7rem) Georgia,serif;margin:0 0 10px}.contact p{color:#d9e0ea;max-width:650px;margin:0 auto 24px}footer{background:var(--deep);color:#c8d0dc;text-align:center;padding:27px 15px 96px;font-size:.82rem}footer p{margin:5px}.brand{color:var(--gold2);font-weight:800;letter-spacing:.1em}.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 22px;margin-top:18px}.footer-links a{color:var(--gold2);text-decoration:none}.footer-links a:hover{text-decoration:underline}.whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:1100;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 7px 22px #0004}.whatsapp-float svg{width:30px;height:30px;fill:white}.reveal{opacity:0;transform:translateY(20px);transition:.6s}.reveal.visible{opacity:1;transform:none}
+.consultation{background:linear-gradient(#f7f8fa,white)}.form-shell{max-width:850px;margin:auto;padding:clamp(20px,5vw,44px);border:1px solid var(--line);border-radius:17px;background:white;box-shadow:var(--shadow)}.form-intro{text-align:center;color:var(--muted)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;color:var(--navy);font-size:.88rem;font-weight:750;margin-bottom:7px}.field input{width:100%;min-height:47px;padding:10px 12px;border:1px solid #d6dce5;border-radius:7px;background:#fcfcfd}
+.field select,
+.field textarea{
+    width:100%;
+    min-height:47px;
+    padding:10px 12px;
+    border:1px solid #d6dce5;
+    border-radius:7px;
+    background:#fcfcfd;
+    color:var(--navy);
+    font:inherit;
+    font-size:.88rem;
+}
+
+.field textarea{
+    min-height:110px;
+    resize:vertical;
+}
+
+.field select:focus,
+.field textarea:focus{
+    outline:2px solid #d7b97866;
+    border-color:#b89550;
+}  
+.field input:focus{outline:2px solid #d7b97866;border-color:#b89550}.form-note{color:var(--muted);font-size:.82rem;margin:18px 0}.contact{padding:65px 0;background:var(--navy);color:white;text-align:center}.contact h2{font:600 clamp(2rem,4vw,2.7rem) Georgia,serif;margin:0 0 10px}.contact p{color:#d9e0ea;max-width:650px;margin:0 auto 24px}footer{background:var(--deep);color:#c8d0dc;text-align:center;padding:27px 15px 96px;font-size:.82rem}footer p{margin:5px}.brand{color:var(--gold2);font-weight:800;letter-spacing:.1em}.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 22px;margin-top:18px}.footer-links a{color:var(--gold2);text-decoration:none}.footer-links a:hover{text-decoration:underline}.whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:1100;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 7px 22px #0004}.whatsapp-float svg{width:30px;height:30px;fill:white}.reveal{opacity:0;transform:translateY(20px);transition:.6s}.reveal.visible{opacity:1;transform:none}
 
 @media(max-width:1000px){
   .header-main{
@@ -239,7 +263,6 @@ nav .nav-cta{
     gap:25px;
   }
 }
-
 
 @media(max-width:700px){
   html{scroll-padding-top:175px}
@@ -465,27 +488,117 @@ nav .nav-cta{
 </div></div></section>
 <section class="section consultation" id="demande"><span id="consultation"></span><div class="container"><div class="heading"><span class="eyebrow">Parlons de votre projet</span><h2>Demander un accompagnement</h2><p>Présentez-nous votre projet de voyage. Notre équipe vous recontactera.</p></div>
 <div class="form-shell"><p class="form-intro">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
-<form id="visaForm" enctype="multipart/form-data"><div class="form-grid">
- <div class="field"><label for="full_name">Nom et prénom *</label><input type="text" id="full_name" name="full_name" required placeholder="Votre nom et prénom"></div>
- <div class="field"><label for="nationality">Nationalité *</label><input type="text" id="nationality" name="nationality" list="nationalityList" required autocomplete="off" placeholder="Votre nationalité"><datalist id="nationalityList"><option value="Tunisienne"><option value="Algérienne"><option value="Marocaine"><option value="Libyenne"><option value="Égyptienne"><option value="Française"><option value="Italienne"><option value="Allemande"><option value="Espagnole"><option value="Britannique"><option value="Américaine"><option value="Canadienne"><option value="Turque"><option value="Saoudienne"><option value="Émiratie"><option value="Autre"></datalist></div>
- <div class="field"><label for="birth_date">Date de naissance *</label><input type="date" id="birth_date" name="birth_date" required></div>
- <div class="field"><label for="destination">Destination souhaitée *</label><input type="text" id="destination" name="destination" list="destinationList" required autocomplete="off" placeholder="Pays de destination"><datalist id="destinationList">
- <option value="Afrique — Afrique du Sud"><option value="Afrique — Algérie"><option value="Afrique — Égypte"><option value="Afrique — Maroc"><option value="Afrique — Tunisie"><option value="Afrique — Sénégal"><option value="Afrique — Côte d'Ivoire"><option value="Afrique — Kenya"><option value="Afrique — Maurice"><option value="Afrique — Seychelles">
- <option value="Amérique — États-Unis"><option value="Amérique — Canada"><option value="Amérique — Brésil"><option value="Amérique — Mexique"><option value="Amérique — Argentine">
- <option value="Asie — Chine"><option value="Asie — Japon"><option value="Asie — Thaïlande"><option value="Asie — Turquie"><option value="Asie — Inde"><option value="Asie — Émirats arabes unis"><option value="Asie — Arabie saoudite"><option value="Asie — Corée du Sud"><option value="Asie — Indonésie"><option value="Asie — Malaisie"><option value="Asie — Qatar">
- <option value="Europe — Allemagne"><option value="Europe — Belgique"><option value="Europe — Espagne"><option value="Europe — France"><option value="Europe — Italie"><option value="Europe — Pays-Bas"><option value="Europe — Portugal"><option value="Europe — Royaume-Uni"><option value="Europe — Suisse"><option value="Europe — Autriche"><option value="Europe — Grèce"><option value="Europe — Suède"><option value="Europe — Norvège"><option value="Europe — Danemark"><option value="Europe — Pologne">
- <option value="Océanie — Australie"><option value="Océanie — Nouvelle-Zélande"></datalist></div>
- <div class="field"><label for="travel_start_date">Date prévue de début du voyage *</label><input type="date" id="travel_start_date" name="travel_start_date" required></div>
- <div class="field"><label for="travel_end_date">Date prévue de fin du voyage *</label><input type="date" id="travel_end_date" name="travel_end_date" required></div>
- <div class="field"><label for="passport_number">Numéro de passeport</label><input type="text" id="passport_number" name="passport_number" placeholder="Numéro figurant sur le passeport"></div>
- <div class="field"><label for="passport_expiry_date">Date d'expiration du passeport</label><input type="date" id="passport_expiry_date" name="passport_expiry_date"></div>
- <div class="field full"><label for="passport_file">Copie du passeport (photo ou PDF)</label><input type="file" id="passport_file" name="passport_file" accept=".pdf,.jpg,.jpeg,.png,.webp"></div>
- <div class="field"><label for="phone">Téléphone avec indicatif international *</label><input type="tel" id="phone" name="phone" required placeholder="Exemple : +216 XX XXX XXX"></div>
- <div class="field"><label for="email">Adresse e-mail *</label><input type="email" id="email" name="email" required placeholder="exemple@email.com"></div>
+
+<form id="visaForm">
+    <div class="form-grid">
+
+        <div class="field">
+            <label for="full_name">Nom et prénom *</label>
+            <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                required
+                maxlength="150"
+                autocomplete="name"
+                placeholder="Votre nom et prénom">
+        </div>
+
+        <div class="field">
+            <label for="phone">Numéro de téléphone *</label>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                required
+                maxlength="30"
+                autocomplete="tel"
+                placeholder="Exemple : +216 XX XXX XXX">
+        </div>
+
+        <div class="field">
+            <label for="destination">Destination souhaitée *</label>
+            <input
+                type="text"
+                id="destination"
+                name="destination"
+                list="destinationList"
+                required
+                maxlength="100"
+                autocomplete="off"
+                placeholder="Pays de destination">
+
+            <datalist id="destinationList">
+                <option value="Allemagne">
+                <option value="Arabie saoudite">
+                <option value="Australie">
+                <option value="Belgique">
+                <option value="Canada">
+                <option value="Chine">
+                <option value="Corée du Sud">
+                <option value="Égypte">
+                <option value="Émirats arabes unis">
+                <option value="Espagne">
+                <option value="États-Unis">
+                <option value="France">
+                <option value="Hongrie">
+                <option value="Italie">
+                <option value="Japon">
+                <option value="Malaisie">
+                <option value="Maroc">
+                <option value="Pays-Bas">
+                <option value="Portugal">
+                <option value="Royaume-Uni">
+                <option value="Suisse">
+                <option value="Thaïlande">
+                <option value="Turquie">
+                <option value="Autre destination">
+            </datalist>
+        </div>
+
+        <div class="field">
+            <label for="travel_reason">Motif du voyage *</label>
+            <select id="travel_reason" name="travel_reason" required>
+                <option value="">Choisissez le motif du voyage</option>
+                <option value="Tourisme">Tourisme</option>
+                <option value="Visite familiale">Visite familiale</option>
+                <option value="Affaires">Affaires</option>
+                <option value="Études">Études</option>
+                <option value="Travail">Travail</option>
+                <option value="Transit">Transit</option>
+                <option value="Autre">Autre motif</option>
+            </select>
+        </div>
+
+        <div class="field full">
+            <label for="message">Message complémentaire (facultatif)</label>
+            <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="Présentez brièvement votre projet ou posez votre question..."></textarea>
+        </div>
+
+    </div>
+
+    <p class="form-note">
+        Vos informations sont utilisées uniquement pour traiter votre demande
+        de premier contact. Les documents nécessaires seront demandés
+        ultérieurement si un accompagnement est engagé.
+    </p>
+
+    <p id="formMessage" role="status" aria-live="polite"></p>
+
+    <div class="form-actions">
+        <button type="submit" class="btn">
+            Être rappelé par un conseiller
+        </button>
+    </div>
+</form>
+
 </div>
-<p class="form-note">Vos informations et documents sont recueillis par VISA CONNECT uniquement dans le cadre du traitement de votre demande d'accompagnement.</p>
-<p id="formMessage" role="status" aria-live="polite"></p><div class="form-actions"><button type="submit" class="btn">Envoyer ma demande →</button></div>
-</form></div></div></section>
+</div>
+</section>
 <section class="contact" id="contact"><div class="container"><span class="eyebrow">Une question ?</span><h2>Parlons de votre projet de voyage.</h2><p>Contactez VISA CONNECT pour obtenir des renseignements sur nos services de conseil et d'accompagnement.</p><a href="https://wa.me/21694182441?text=Bonjour%2C%20je%20souhaite%20obtenir%20des%20renseignements%20sur%20vos%20services%20de%20visa." class="btn" target="_blank" rel="noopener noreferrer">Contacter VISA CONNECT sur WhatsApp</a></div></section>
 </main>
 <footer>
@@ -503,7 +616,45 @@ nav .nav-cta{
 <a class="whatsapp-float" href="https://wa.me/21694182441?text=Bonjour%2C%20je%20souhaite%20obtenir%20des%20renseignements%20sur%20vos%20services%20de%20visa." target="_blank" rel="noopener noreferrer" aria-label="Contacter VISA CONNECT sur WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8C7.6.8.8 7.6.8 16c0 2.7.7 5.3 2.1 7.6L.7 31.3l7.9-2.1c2.2 1.2 4.7 1.8 7.4 1.8 8.4 0 15.2-6.8 15.2-15.2S24.4.8 16 .8zm0 27.5c-2.3 0-4.5-.6-6.4-1.8l-.5-.3-4.7 1.2 1.2-4.6-.3-.5C4 20.4 3.4 18.2 3.4 16 3.4 9 9 3.4 16 3.4S28.6 9 28.6 16 23 28.3 16 28.3z"/></svg></a>
 <script>
 const visaForm=document.getElementById("visaForm");
-if(visaForm){visaForm.addEventListener("submit",async function(event){event.preventDefault();const submitButton=visaForm.querySelector('button[type="submit"]');const status=document.getElementById("formMessage");submitButton.disabled=true;submitButton.textContent="Envoi en cours...";status.textContent="";try{const response=await fetch("./api/submit-consultation.php",{method:"POST",body:new FormData(visaForm)});const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||"Impossible d'enregistrer votre demande.");status.textContent="Votre demande a bien été enregistrée. VISA CONNECT vous recontactera prochainement.";status.style.color="green";visaForm.reset();}catch(error){status.textContent=error.message||"Une erreur est survenue. Veuillez réessayer.";status.style.color="red";}finally{submitButton.disabled=false;submitButton.textContent="Envoyer ma demande →";}});}
+
+if (visaForm) {
+    visaForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const submitButton = visaForm.querySelector('button[type="submit"]');
+        const status = document.getElementById("formMessage");
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Envoi en cours...";
+        status.textContent = "";
+
+        try {
+            const response = await fetch("./api/submit-consultation.php", {
+                method: "POST",
+                body: new FormData(visaForm)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Impossible d'enregistrer votre demande.");
+            }
+
+            status.textContent = "Votre demande a bien été enregistrée. Un conseiller VISA CONNECT vous contactera prochainement.";
+            status.style.color = "green";
+
+            visaForm.reset();
+
+        } catch (error) {
+            status.textContent = error.message || "Une erreur est survenue. Veuillez réessayer.";
+            status.style.color = "red";
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Être rappelé par un conseiller";
+        }
+    });
+}
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./service-worker.js").catch(error=>console.error("PWA error:",error));});}
 document.addEventListener("DOMContentLoaded",()=>{const dropdown=document.querySelector(".dropdown"),toggle=document.querySelector(".dropdown-toggle");if(!dropdown||!toggle)return;toggle.addEventListener("click",()=>{const open=dropdown.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));});document.addEventListener("click",event=>{if(!dropdown.contains(event.target)){dropdown.classList.remove("open");toggle.setAttribute("aria-expanded","false");}});document.addEventListener("keydown",event=>{if(event.key==="Escape"){dropdown.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.focus();}});});
 document.addEventListener("DOMContentLoaded",()=>{
