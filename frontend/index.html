@@ -194,6 +194,7 @@ nav .nav-cta{
 
 .header-main{
   flex-direction:row;
+  flex-wrap:wrap;
   justify-content:space-between;
   align-items:center;
   padding:10px 0;
@@ -214,7 +215,9 @@ nav .nav-cta{
 }
 .header-right{
   display:none;
+  flex:0 0 100%;
   width:100%;
+  min-width:0;
 }
 
 .header-right.mobile-open{
@@ -244,23 +247,7 @@ nav .nav-cta{
   text-align:center;
   margin-top:6px;
 }
-  nav{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    align-items:center;
-    gap:7px 13px;
-    width:100%;
-  }
-  nav>a,.dropdown-toggle{
-    font-size:.76rem;
-    white-space:nowrap;
-  }
-  nav .nav-cta{
-    display:inline-flex;
-    padding:8px 12px;
-    font-size:.75rem;
-  }
+
   .dropdown-menu{
     left:auto;
     right:-65px;
