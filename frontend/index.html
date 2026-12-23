@@ -17,9 +17,16 @@ h1,h2{font-family:Georgia,serif;line-height:1.2}
 h2{color:#101D35;text-align:center;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 32px}
 
 header{position:sticky;top:0;z-index:10;background:#0A1427;border-bottom:1px solid #D7B978}
-header .box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
-.logo img{display:block;width:220px;max-width:65vw}
-nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+header .box{display:grid;grid-template-columns:minmax(220px,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:28px;row-gap:12px;padding:12px 0}
+.logo{grid-column:1;grid-row:1}
+.logo img{display:block;width:220px;max-width:100%}
+.header-side{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.header-contact{display:flex;align-items:center;justify-content:flex-end;gap:24px}
+.header-contact a{display:flex;flex-direction:column;color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;line-height:1.25}
+.header-contact a:hover{color:#F0D9A5}
+.contact-label{color:#D7B978;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.header-cta{display:inline-block;padding:7px 15px;border:1px solid #D7B978;border-radius:6px;background:#D7B978;color:#0A1427;text-decoration:none;font-weight:700;font-size:.88rem}
+nav{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
 nav a,nav summary{color:#fff;text-decoration:none;font-weight:600;font-size:.88rem;cursor:pointer}
 nav details{position:relative}
 nav details div{position:absolute;top:30px;left:0;width:280px;background:#0A1427;border:1px solid #D7B978;padding:8px}
@@ -45,11 +52,6 @@ footer{background:#0A1427;color:#c8d0dc;text-align:center;padding:30px 16px 90px
 footer a{color:#F0D9A5}
 .wa{position:fixed;right:16px;bottom:16px;z-index:11;background:#25d366;color:#06361a;padding:12px 18px;border-radius:30px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px #0004}
 
-.top{background:#001a45;color:#fff;font-size:.85rem}
-.top .box{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding:12px 0}
-.top b{color:#f2b33d}
-.top a{color:#fff}
-
 /* Slider photographique */
 .slider{position:relative;height:460px;background:#101D35;color:#fff;overflow:hidden}
 .s{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s;display:flex;align-items:center;background-position:center;background-size:cover;background-repeat:no-repeat}
@@ -64,23 +66,28 @@ footer a{color:#F0D9A5}
 .news .card{border-left:4px solid #101D35;background:#f7f8fa;margin-bottom:18px}
 
 @media(max-width:900px){
-  #menu{display:block}
-  nav{display:none;width:100%;flex-direction:column;align-items:flex-start}
+  header .box{grid-template-columns:1fr auto;grid-template-rows:auto auto auto;column-gap:12px;row-gap:10px;padding:10px 0}
+  .logo{grid-column:1;grid-row:1}
+  .logo img{width:190px}
+  #menu{display:block;grid-column:2;grid-row:1;justify-self:end}
+  .header-side{grid-column:1/-1;grid-row:2;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .header-contact{justify-content:flex-start;gap:18px}
+  .header-contact a{font-size:.88rem}
+  .header-cta{white-space:nowrap;font-size:.82rem;padding:7px 11px}
+  nav{display:none;grid-column:1/-1;grid-row:3;width:100%;flex-direction:column;align-items:flex-start;gap:12px}
   nav.open{display:flex}
   nav details div{position:static;width:100%}
 }
 @media(max-width:600px){
-  /* En-tête mobile compact : les deux coordonnées restent visibles */
-  .top{font-size:.78rem}
-  .top .box{padding:7px 0;gap:0;justify-content:center}
-  .top .box>div:first-child{display:none}
-  .top .box>div:last-child{width:100%;text-align:center;line-height:1.45}
-  .top .box>div:last-child br{display:none}
-  .top .box>div:last-child b{margin-right:8px}
-  .top .box>div:last-child a{display:inline-block;margin:0 4px;white-space:nowrap}
-  header .box{padding:9px 0;gap:8px}
-  .logo img{width:190px;max-width:calc(100vw - 100px)}
-  #menu{width:42px;height:42px;font-size:1.35rem}
+  header .box{padding:9px 0;row-gap:8px}
+  .logo img{width:170px;max-width:calc(100vw - 90px)}
+  #menu{width:40px;height:40px;font-size:1.3rem}
+  .header-side{align-items:center}
+  .header-contact{gap:12px}
+  .header-contact a{font-size:.78rem}
+  .contact-label{font-size:.62rem}
+  .header-cta{font-size:.72rem;padding:7px 9px}
+  nav{font-size:.9rem}
   .slider{height:390px}
   .s{background-position:60% center}
   .s .box{padding-top:8px;padding-bottom:34px}
@@ -99,16 +106,20 @@ footer a{color:#F0D9A5}
 </head>
 <body>
 
-<div class="top">
-  <div class="box">
-    <div><b>Contact</b><br><a href="tel:+21629317169">(216) 29 317 169</a><br>WhatsApp : <a href="https://wa.me/21694182441">(216) 94 182 441</a></div>
-  </div>
-</div>
-
 <header>
   <div class="box">
     <a class="logo" href="#accueil"><img src="https://visa-connect.tn/visa-connect-logo-vectoriel(2).svg?v=4" alt="VISA CONNECT"></a>
+
+    <div class="header-side">
+      <div class="header-contact">
+        <a href="tel:+21629317169"><span class="contact-label">Téléphone</span><strong>29 317 169</strong></a>
+        <a href="https://wa.me/21694182441" target="_blank" rel="noopener"><span class="contact-label">WhatsApp</span><strong>94 182 441</strong></a>
+      </div>
+      <a class="header-cta" href="#demande">Parler à un conseiller</a>
+    </div>
+
     <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+
     <nav id="nav">
       <a href="#accueil">Accueil</a>
       <details><summary>Nos services</summary><div>
@@ -126,7 +137,6 @@ footer a{color:#F0D9A5}
       <a href="#apropos">À propos</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
-      <a href="#demande">Parler à un conseiller</a>
     </nav>
   </div>
 </header>
