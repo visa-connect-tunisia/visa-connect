@@ -269,9 +269,35 @@ form.addEventListener("submit",async e=>{
 });
 
 const menu=document.getElementById("menu"),nav=document.getElementById("nav");
-const setMenu=o=>{nav.classList.toggle("open",o);menu.setAttribute("aria-expanded",o);};
-menu.onclick=()=>setMenu(!nav.classList.contains("open"));
-nav.querySelectorAll("a").forEach(a=>a.onclick=()=>{setMenu(false);nav.querySelector("details").open=false;});
+const serviceMenus=[...nav.querySelectorAll("details")];
+const closeNavigation=()=>{
+  setMenu(false);
+  serviceMenus.forEach(item=>item.open=false);
+};
+const setMenu=o=>{
+  nav.classList.toggle("open",o);
+  menu.setAttribute("aria-expanded",String(o));
+  if(!o)serviceMenus.forEach(item=>item.open=false);
+};
+menu.addEventListener("click",e=>{
+  e.stopPropagation();
+  setMenu(!nav.classList.contains("open"));
+});
+
+/* Fermer tout le menu lorsqu'on touche à l'extérieur de la navigation. */
+document.addEventListener("click",e=>{
+  if(nav.classList.contains("open")&&!nav.contains(e.target)&&!menu.contains(e.target)){
+    closeNavigation();
+  }
+});
+
+/* Fermer le menu après le choix d'une rubrique. */
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeNavigation));
+
+/* La touche Échap ferme également le menu sur mobile et ordinateur. */
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&nav.classList.contains("open"))closeNavigation();
+});
 
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.error));
 
