@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,691 +7,670 @@
 <meta name="theme-color" content="#101D35">
 <meta name="description" content="VISA CONNECT vous accompagne dans vos démarches de visa partout en Tunisie : conseil, préparation du dossier et accompagnement administratif.">
 <title>VISA CONNECT | Conseil et accompagnement visa</title>
-<link rel="preload" as="image" href="images/rendez-vous.webp">
+
 <style>
-:root{--navy:#101D35;--deep:#0A1427;--gold:#D7B978;--gold2:#F0D9A5;--ink:#243047;--muted:#687386;--paper:#F7F8FA;--line:#E5E9EF;--white:#fff;--shadow:0 18px 48px rgba(16,29,53,.10)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:130px}body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.65}a{color:inherit}button,input{font:inherit}.container {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  box-sizing: border-box;
-}
- .section{padding:82px 0}.eyebrow{color:#A98749;font-size:.76rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.eyebrow:before{content:"";display:inline-block;width:26px;height:1px;background:var(--gold);vertical-align:middle;margin-right:10px}.heading{max-width:720px;text-align:center;margin:0 auto 40px}.heading h2{font:600 clamp(2rem,4vw,2.8rem)/1.15 Georgia,serif;color:var(--navy);margin:12px 0}.heading p{color:var(--muted);margin:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border:1px solid var(--gold);border-radius:7px;background:linear-gradient(135deg,#E8D09A,var(--gold));color:var(--deep);font-weight:800;text-decoration:none;cursor:pointer;transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #d7b97855}.btn-outline{background:#ffffff10;color:white;border-color:var(--gold)}.btn-outline:hover{background:var(--gold);color:var(--deep)}
-header{position:sticky;top:0;z-index:1000;background:#0a1427f7;color:white;border-bottom:1px solid #d7b97888;backdrop-filter:blur(12px);box-shadow:0 6px 25px #0002}
-  .header-main{
-  min-height:88px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:30px;
-padding:10px 30px;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;font:16px/1.65 "Segoe UI",Roboto,Arial,sans-serif;color:#243047;background:#fff}
+.box{width:min(1140px,calc(100% - 32px));margin:auto}
+section{padding:64px 0}
+.soft{background:#f7f8fa}
+
+h1,h2{font-family:Georgia,serif;line-height:1.2}
+h2{color:#101D35;text-align:center;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 32px}
+
+header{position:sticky;top:0;z-index:10;background:#0A1427;border-bottom:1px solid #D7B978}
+header .box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.logo img{display:block;width:220px;max-width:65vw}
+nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+nav a,nav summary{color:#fff;text-decoration:none;font-weight:600;font-size:.88rem;cursor:pointer}
+nav details{position:relative}
+nav details div{position:absolute;top:30px;left:0;width:280px;background:#0A1427;border:1px solid #D7B978;padding:8px}
+nav details a{display:block;padding:7px}
+
+#menu{display:none;background:none;color:#F0D9A5;border:1px solid #D7B978;border-radius:6px;font-size:1.5rem;width:44px;height:44px}
+
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#101D35;color:#fff;text-align:center;padding:90px 0}
+.hero h1{font-size:clamp(2rem,5vw,3.6rem);margin:0 auto 18px;max-width:850px}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;animation:f 24s infinite}
+.slide:first-child{opacity:1;animation:none}
+@keyframes f{0%,29%,100%{opacity:0}4%,25%{opacity:1}}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:#0A1427d6}
+
+.btn{display:inline-block;margin:6px;padding:13px 22px;border:1px solid #D7B978;border-radius:7px;background:#D7B978;color:#0A1427;font:700 1rem inherit;text-decoration:none;cursor:pointer}
+
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(245px,1fr))}
+.card{background:#fff;border:1px solid #E5E9EF;border-radius:12px;padding:22px}
+.card h3{margin:0 0 8px;color:#101D35;font-size:1.05rem}
+.card p{margin:0 0 8px}
+.card a{color:#80622b;font-weight:700}
+
+.narrow{max-width:820px}
+.faq details{border-bottom:1px solid #E5E9EF;padding:14px 0}
+summary{cursor:pointer}
+.faq summary{font-weight:700}
+
+form{display:grid;gap:14px}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:11px;font:inherit;border:1px solid #d6dce5;border-radius:7px}
+.consent input{display:inline;width:auto;margin-right:8px}
+
+.dark{background:#101D35;color:#fff;text-align:center}
+.dark h2{color:#fff}
+footer{background:#0A1427;color:#c8d0dc;text-align:center;padding:30px 16px 90px}
+footer a{color:#F0D9A5}
+
+.wa{position:fixed;right:16px;bottom:16px;z-index:11;background:#25d366;color:#06361a;padding:12px 18px;border-radius:30px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px #0004}
+
+@media(max-width:900px){
+#menu{display:block}
+nav{display:none;width:100%;flex-direction:column;align-items:flex-start}
+nav.open{display:flex}
+nav details div{position:static;width:100%}
 }
 
-.logo{
-  flex:0 0 245px;
-  max-width:245px;
-}
-.logo img{
-  display:block;
-  width:100%;
-  max-width:245px;
-  height:auto;
-}
-.header-right{
-  display:flex;
-  flex:1;
-  flex-direction:row;
-  align-items:center;
-  justify-content:center;
-  min-width:0;
-}
-nav{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-wrap:nowrap;
-  gap:clamp(12px,1.5vw,22px);
-}
-nav>a,.dropdown-toggle{
-  color:white;
-  background:none;
-  border:0;
-  text-decoration:none;
-  font-weight:650;
-  font-size:.82rem;
-  white-space:nowrap;
-  cursor:pointer;
-  padding:7px 0;
-}
-nav>a:hover,.dropdown-toggle:hover{
-  color:var(--gold2);
-}
-nav .nav-cta{
-  padding:10px 13px;
-  background:var(--gold);
-  color:var(--deep);
-  border-radius:5px;
-  font-size:.78rem;
-}
-.dropdown{position:relative}
-.dropdown-arrow{color:var(--gold)}
-.dropdown-menu{
-  display:none;
-  position:absolute;
-  top:100%;
-  left:0;
-  min-width:260px;
-  padding:8px;
-  background:var(--deep);
-  border:1px solid var(--gold);
-  border-radius:9px;
-  box-shadow:var(--shadow);
-  z-index:1200;
-}
-.dropdown.open .dropdown-menu,
-.dropdown:focus-within .dropdown-menu{
-  display:block;
-}
-.dropdown-menu a{
-  display:block;
-  padding:9px 12px;
-  color:white;
-  text-decoration:none;
-  font-size:.86rem;
-  border-radius:5px;
-}
-.dropdown-menu a:hover{
-  background:#d7b97825;
-  color:var(--gold2);
-}
-.mobile-menu-toggle{
-  display:none;
-  border:1px solid var(--gold);
-  background:transparent;
-  color:var(--gold2);
-  border-radius:7px;
-  width:44px;
-  height:44px;
-  font-size:1.7rem;
-  line-height:1;
-  cursor:pointer;
-}
-.hero{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  min-height:calc(100vh - 130px);
-  display:flex;
-  align-items:center;
-  padding:55px 0;
-  color:white;
-  background:var(--navy);
-}
- .hero-slides{position:absolute;inset:0;z-index:-2}.hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fade 30s infinite}.hero-slide:nth-child(1){
-  opacity:1;
-  animation:none;
-}
-  .hero-slide:nth-child(2){animation-delay:6s}.hero-slide:nth-child(3){animation-delay:12s}.hero-slide:nth-child(4){animation-delay:18s}.hero-slide:nth-child(5){animation-delay:24s}@keyframes fade{0%{opacity:0}3.4%,20%{opacity:1}23.4%,100%{opacity:0}}.hero:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  background:linear-gradient(
-    120deg,
-    rgba(7,16,32,.92) 0%,
-    rgba(10,20,39,.82) 55%,
-    rgba(10,20,39,.72) 100%
-  );
-}.hero:after{content:"";position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--gold)}
-.hero-content{
-  max-width:1000px;
-  padding:0 20px;
-  margin:0 auto;
-  text-align:center;
+@media(prefers-reduced-motion:reduce){
+.slide{animation:none}
+html{scroll-behavior:auto}
 }
 
-.hero-description{
-  max-width:750px;
-  margin:0 auto;
+.top{background:#001a45;color:#fff;font-size:.85rem}
+.top .box{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding:12px 0}
+.top b{color:#f2b33d}
+.top a{color:#fff}
+
+/* SLIDER PHOTOGRAPHIQUE VISA CONNECT */
+.slider{position:relative;height:460px;background:#101D35;color:#fff;overflow:hidden}
+.s{
+position:absolute;
+inset:0;
+opacity:0;
+visibility:hidden;
+transition:opacity .8s;
+display:flex;
+align-items:center;
+background-position:center;
+background-size:cover;
+background-repeat:no-repeat;
+}
+.s.on{opacity:1;visibility:visible}
+.s h1,.s h2{
+color:#fff;
+text-align:left;
+font-size:clamp(1.8rem,5vw,3.2rem);
+margin:8px 0 18px;
+max-width:700px;
+}
+.s .box{position:relative;z-index:1}
+.s b{color:#F0D9A5;font-size:1.05rem}
+
+.dots{
+position:absolute;
+bottom:18px;
+left:0;
+right:0;
+display:flex;
+gap:14px;
+justify-content:center;
+z-index:2;
+}
+.dots button{
+width:18px;
+height:18px;
+border-radius:50%;
+border:2px solid #fff;
+background:none;
+cursor:pointer;
+padding:0;
+}
+.dots button.on{background:#f2b33d}
+
+.news h2{
+text-align:left;
+border-bottom:3px solid #f2b33d;
+display:inline-block;
+}
+.news .card{
+border-left:4px solid #101D35;
+background:#f7f8fa;
+margin-bottom:18px;
 }
 
-.hero-actions,
-.hero-points{
-  justify-content:center;
+@media(max-width:600px){
+.slider{height:420px}
+.s{background-position:60% center}
+.s h1,.s h2{font-size:2rem}
+.s .box{padding-top:10px;padding-bottom:35px}
 }
-.hero h1{
-  font:600 clamp(2.5rem,5vw,4rem)/1.15 Georgia,serif;
-  letter-spacing:-.035em;
-  max-width:900px;
-  margin:22px auto;
-  text-wrap:balance;
-}
-  .hero .eyebrow{color:var(--gold2)}
-  .slogan{
-  font:italic 600 clamp(1.1rem,2vw,1.4rem) Georgia,serif;
-  color:var(--gold2);
-  margin:0 auto 20px;
-  letter-spacing:.02em;
-}
-  .hero-description{
-  max-width:680px;
-  margin:0 auto;
-  color:#E5EAF2;
-  font-size:clamp(1rem,1.4vw,1.12rem);
-  line-height:1.8;
-  font-weight:400;
-}
-  .hero-actions{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:16px;
-  margin-top:32px;
-}
-  .hero-actions .btn{
-  min-width:220px;
-  min-height:52px;
-  padding:14px 22px;
-  font-size:.95rem;
-  letter-spacing:.01em;
-}
-.hero-points{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:12px 28px;
-  padding:0;
-  margin:32px 0 0;
-  list-style:none;
-  color:#E5EAF2;
-  font-size:.88rem;
-  letter-spacing:.02em;
-}
-  .hero-points li:before{content:"✓ ";color:var(--gold);font-weight:bold}.mobile-consultation{display:none}
-.trust{background:#f5f2ea;border-bottom:1px solid #e9e1d1}.trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:20px 0}.trust-row div{text-align:center;color:var(--navy);font-weight:700;font-size:.9rem}.trust-row span{color:#98763b;margin-right:8px}
-.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}.about-panel{padding:38px;border-radius:16px;background:var(--navy);color:white;box-shadow:var(--shadow)}.about-panel .eyebrow{color:var(--gold2)}.about-panel h2{font:600 2.25rem/1.18 Georgia,serif;margin:15px 0}.about-panel p{color:#d9e0ea}.about-copy h3{color:var(--navy);font:600 1.55rem Georgia,serif}.about-copy p{color:var(--muted)}.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px 15px;padding:0;list-style:none}.checks li:before{content:"✓";color:#98763b;font-weight:bold;margin-right:9px}
-.soft{background:var(--paper)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card,.service-card,.destination,.step{padding:25px 22px;border:1px solid var(--line);border-radius:13px;background:white;transition:.28s}.card:hover,.service-card:hover,.destination:hover,.step:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--gold)}.ico{display:grid;place-items:center;width:48px;height:48px;margin-bottom:16px;border-radius:12px;background:#f5f0e5;color:#98763b;font-size:1.4rem}.card h3,.service-card h3,.destination h3,.step h3{color:var(--navy);font-size:1.05rem;margin:0 0 8px}.card p,.service-card p,.destination p,.step p{color:var(--muted);font-size:.91rem;margin:0}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service-card{min-height:205px}.service-card p{margin-bottom:16px}.service-card a{color:#98763b;font-weight:800;text-decoration:none;font-size:.88rem}.destinations{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.destination{display:flex;gap:14px}.destination .ico{flex:0 0 48px;margin:0}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.number{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold2);font-weight:bold;margin-bottom:15px}
-.consultation{background:linear-gradient(#f7f8fa,white)}.form-shell{max-width:850px;margin:auto;padding:clamp(20px,5vw,44px);border:1px solid var(--line);border-radius:17px;background:white;box-shadow:var(--shadow)}.form-intro{text-align:center;color:var(--muted)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;color:var(--navy);font-size:.88rem;font-weight:750;margin-bottom:7px}.field input{width:100%;min-height:47px;padding:10px 12px;border:1px solid #d6dce5;border-radius:7px;background:#fcfcfd}
-.field select,
-.field textarea{
-    width:100%;
-    min-height:47px;
-    padding:10px 12px;
-    border:1px solid #d6dce5;
-    border-radius:7px;
-    background:#fcfcfd;
-    color:var(--navy);
-    font:inherit;
-    font-size:.88rem;
-}
-
-.field textarea{
-    min-height:110px;
-    resize:vertical;
-}
-
-.field select:focus,
-.field textarea:focus{
-    outline:2px solid #d7b97866;
-    border-color:#b89550;
-}  
-.field input:focus{outline:2px solid #d7b97866;border-color:#b89550}.form-note{color:var(--muted);font-size:.82rem;margin:18px 0}.contact{padding:65px 0;background:var(--navy);color:white;text-align:center}.contact h2{font:600 clamp(2rem,4vw,2.7rem) Georgia,serif;margin:0 0 10px}.contact p{color:#d9e0ea;max-width:650px;margin:0 auto 24px}footer{background:var(--deep);color:#c8d0dc;text-align:center;padding:27px 15px 96px;font-size:.82rem}footer p{margin:5px}.brand{color:var(--gold2);font-weight:800;letter-spacing:.1em}.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 22px;margin-top:18px}.footer-links a{color:var(--gold2);text-decoration:none}.footer-links a:hover{text-decoration:underline}.whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:1100;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 7px 22px #0004}.whatsapp-float svg{width:30px;height:30px;fill:white}.reveal{opacity:0;transform:translateY(20px);transition:.6s}.reveal.visible{opacity:1;transform:none}
-
-@media(max-width:1000px){
-  .header-main{
-    flex-direction:column;
-    gap:10px;
-    padding:12px 0;
-  }
-  .logo{
-    flex:0 0 auto;
-    width:min(245px,75%);
-    max-width:245px;
-  }
-  .header-right{
-    width:100%;
-    justify-content:center;
-  }
-  nav{
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:8px 16px;
-  }
-  .cards{
-    grid-template-columns:repeat(2,1fr);
-  }
-  .about-grid{
-    gap:25px;
-  }
-}
-
-@media(max-width:700px){
-  html{scroll-padding-top:175px}
-  .container{width:calc(100% - 32px);margin:0 auto}
-  .section{padding:62px 0}
-
-.header-main{
-  flex-direction:row;
-  flex-wrap:wrap;
-  justify-content:space-between;
-  align-items:center;
-  padding:10px 0;
-  gap:12px;
-  min-height:70px;
-}
-.logo{
-  flex:0 1 220px;
-  width:min(220px,75%);
-  max-width:220px;
-}
-
-.mobile-menu-toggle{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex:0 0 44px;
-}
-.header-right{
-  display:none;
-  flex:0 0 100%;
-  width:100%;
-  min-width:0;
-}
-
-.header-right.mobile-open{
-  display:block;
-}
-
-.header-right nav{
-  display:flex;
-  flex-direction:column;
-  align-items:stretch;
-  gap:8px;
-  width:100%;
-  padding:15px 0;
-}
-
-.header-right nav>a,
-.header-right .dropdown-toggle{
-  display:block;
-  width:100%;
-  padding:10px 12px;
-  text-align:left;
-  font-size:.9rem;
-}
-
-.header-right nav .nav-cta{
-  display:block;
-  text-align:center;
-  margin-top:6px;
-}
-
-.dropdown-menu{
-  position:static;
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  margin-top:6px;
-  box-shadow:none;
-}
-
-.dropdown-menu a{
-  white-space:normal;
-  overflow-wrap:break-word;
-  padding:10px 12px;
-}
-
-  .hero{min-height:0;padding:25px 0;text-align:center}
-  .hero h1{
-  font-size:clamp(1.8rem,7vw,2.35rem);
-  line-height:1.15;
-  margin:16px auto;
-  max-width:100%;
-}
-  .slogan{font-size:1.1rem}
-  .hero-description{font-size:.96rem}
-  .hero-actions{justify-content:center}
-  .hero-actions .btn{width:100%;max-width:330px}
-  .hero-points{
-  justify-content:center;
-  gap:10px 18px;
-  font-size:.78rem;
-  margin-top:24px;
-}
-  .mobile-consultation{display:none}
-  .trust-row{grid-template-columns:1fr;gap:10px}
-  .trust-row div{text-align:left}
-  .about-grid{grid-template-columns:1fr}
-  .about-panel{padding:28px}
-  .checks{grid-template-columns:1fr}
-  .cards,.service-grid,.destinations,.steps{grid-template-columns:1fr}
-  .form-grid{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  .form-shell{padding:20px 16px}
-  .form-actions .btn{width:100%}
-  .whatsapp-float{width:53px;height:53px;right:14px;bottom:14px}
-}
-
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.hero-slide:not(:first-child){display:none}.reveal{opacity:1;transform:none}}
-
 </style>
 </head>
+
 <body>
 
+<div class="top">
+<div class="box">
+<div><b>Notre bureau</b><br>Adresse communiquée prochainement</div>
+<div>
+<b>Contact</b><br>
+<a href="tel:+21629317169">(216) 29 317 169</a><br>
+WhatsApp : <a href="https://wa.me/21694182441">(216) 94 182 441</a>
+</div>
+</div>
+</div>
 
 <header>
-  <div class="container header-main">
+<div class="box">
+<a class="logo" href="#accueil">
+<img src="https://visa-connect.tn/visa-connect-logo-vectoriel(2).svg?v=4" alt="VISA CONNECT">
+</a>
 
-    <a class="logo" href="#accueil" aria-label="VISA CONNECT - Accueil">
-      <img src="visa-connect-logo-vectoriel(2).svg?v=4" alt="VISA CONNECT">
-    </a>
+<button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
 
-    <button
-      type="button"
-      class="mobile-menu-toggle"
-      aria-label="Ouvrir le menu"
-      aria-expanded="false"
-      aria-controls="mainNavigation">
-      ☰
-    </button>
-
-    <div class="header-right">
-      <nav id="mainNavigation" aria-label="Navigation principale">
-        <a href="#accueil">Accueil</a>
-
-        <div class="dropdown">
-          <button type="button" class="dropdown-toggle"
-            aria-expanded="false" aria-controls="servicesMenu">
-            Nos services <span class="dropdown-arrow">▾</span>
-          </button>
-
-          <div class="dropdown-menu" id="servicesMenu">
-            <a href="services/">Tous nos services</a>
-            <a href="services/conseil-orientation-visa.html">Conseil et orientation visa</a>
-            <a href="services/preparation-du-dossier.html">Préparation du dossier</a>
-            <a href="services/accompagnement-jusqu-au-depot.html">Accompagnement jusqu'au dépôt</a>
-            <a href="services/preparation-prise-de-rendez-vous.html">Préparation à la prise de rendez-vous</a>
-            <a href="services/preparation-entretien-eventuel.html">Préparation à un éventuel entretien</a>
-            <a href="services/analyse-refus-visa.html">Analyse d'un refus de visa</a>
-            <a href="services/visa-visite-familiale.html">Visa visite familiale</a>
-          </div>
-        </div>
-
-        <a href="#destinations">Destinations</a>
-        <a href="#methode">Comment ça marche ?</a>
-        <a href="#apropos">À propos</a>
-        <a href="#contact">Contact</a>
-
-        <a class="nav-cta" href="#demande">Parler à un conseiller</a>
-      </nav>
-    </div>
-
-  </div>
+<nav id="nav">
+<a href="#accueil">Accueil</a>
+<details>
+<summary>Nos services</summary>
+<div>
+<a href="services/">Tous nos services</a>
+<a href="services/conseil-orientation-visa.html">Conseil et orientation visa</a>
+<a href="services/preparation-du-dossier.html">Préparation du dossier</a>
+<a href="services/accompagnement-jusqu-au-depot.html">Accompagnement jusqu'au dépôt</a>
+<a href="services/preparation-prise-de-rendez-vous.html">Préparation à la prise de rendez-vous</a>
+<a href="services/preparation-entretien-eventuel.html">Préparation à un éventuel entretien</a>
+<a href="services/analyse-refus-visa.html">Analyse d'un refus de visa</a>
+<a href="services/visa-visite-familiale.html">Visa visite familiale</a>
+</div>
+</details>
+<a href="#destinations">Destinations</a>
+<a href="#methode">Comment ça marche ?</a>
+<a href="#apropos">À propos</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">Contact</a>
+<a href="#demande">Parler à un conseiller</a>
+</nav>
+</div>
 </header>
 
-
 <main>
-<section class="hero" id="accueil">
- <div class="hero-slides" aria-hidden="true">
-  <img src="images/rendez-vous.webp" alt="" class="hero-slide">
-  <img src="images/consultation.webp" alt="" class="hero-slide" loading="lazy">
-  <img src="images/preparation.webp" alt="" class="hero-slide" loading="lazy">
-  <img src="images/depot-dossier.webp" alt="" class="hero-slide" loading="lazy">
-  <img src="images/visa-obtenu.webp" alt="" class="hero-slide" loading="lazy">
- </div>
- <div class="container"><div class="hero-content">
-  <span class="eyebrow">Votre partenaire pour vos démarches de visa</span>
-  <h1>Votre projet de voyage mérite un accompagnement à sa hauteur.</h1>
-  <p class="slogan">L'expertise qui fait la différence dans vos démarches de visa.</p>
-  <p class="hero-description">Bénéficiez de conseils personnalisés et d'un accompagnement méthodique pour préparer votre dossier de visa, selon votre situation et les exigences de votre destination.</p>
-  <div class="hero-actions"><a href="#demande" class="btn">Demander une consultation →</a><a href="services/" class="btn btn-outline">Découvrir nos services</a></div>
-  <ul class="hero-points"><li>Conseil personnalisé</li><li>Accompagnement à distance</li><li>Partout en Tunisie</li></ul>
-  <div class="mobile-consultation"><a href="#demande" class="btn">Commencer ma demande</a></div>
- </div></div>
+
+<!-- SLIDER : 4 PHOTOGRAPHIES WEBP -->
+<section class="slider" id="accueil" style="padding:0">
+
+<div class="s on" style="background-image:linear-gradient(90deg,#0A1427cc,#0A142755),url('images/schengen.webp')">
+<div class="box">
+<b>Visa Schengen</b>
+<h1>Comment préparer votre demande de visa Schengen ?</h1>
+<a class="btn" href="#demande">Demander une consultation</a>
+</div>
+</div>
+
+<div class="s" style="background-image:linear-gradient(90deg,#0A1427cc,#0A142755),url('images/conseil.webp')">
+<div class="box">
+<b>Conseil et orientation</b>
+<h2>Quel visa correspond à votre projet ?</h2>
+<a class="btn" href="#demande">Demander une consultation</a>
+</div>
+</div>
+
+<div class="s" style="background-image:linear-gradient(90deg,#0A1427cc,#0A142755),url('images/dossier.webp')">
+<div class="box">
+<b>Préparation du dossier</b>
+<h2>Votre dossier est-il complet et cohérent ?</h2>
+<a class="btn" href="#demande">Demander une consultation</a>
+</div>
+</div>
+
+<div class="s" style="background-image:linear-gradient(90deg,#0A1427cc,#0A142755),url('images/refus.webp')">
+<div class="box">
+<b>Refus de visa</b>
+<h2>Vous avez reçu un refus ? Comprenons les motifs.</h2>
+<a class="btn" href="#demande">Demander une consultation</a>
+</div>
+</div>
+
+<div class="dots">
+<button type="button" aria-label="Diapositive 1" class="on"></button>
+<button type="button" aria-label="Diapositive 2"></button>
+<button type="button" aria-label="Diapositive 3"></button>
+<button type="button" aria-label="Diapositive 4"></button>
+</div>
+
 </section>
-<div class="trust"><div class="container trust-row"><div><span>✧</span> Une approche adaptée à votre situation</div><div><span>✓</span> Des étapes clairement expliquées</div><div><span>⌂</span> Accessible partout en Tunisie</div></div></div>
-<section class="section" id="apropos"><div class="container about-grid">
- <div class="about-panel"><span class="eyebrow">Qui sommes-nous ?</span><h2>Préparer votre voyage avec plus de clarté et de sérénité.</h2><p>VISA CONNECT est un service privé de conseil, de préparation et d'accompagnement administratif destiné aux personnes qui souhaitent organiser leurs démarches de voyage.</p></div>
- <div class="about-copy"><h3>Un accompagnement humain, structuré et transparent</h3><p>Notre mission est de vous orienter, de vous aider à préparer vos dossiers et de vous accompagner selon votre situation et les exigences de votre destination.</p><p>Chaque projet est étudié avec attention afin de vous aider à comprendre les démarches à effectuer et à préparer les éléments nécessaires à votre demande.</p><ul class="checks"><li>Conseil personnalisé</li><li>Préparation méthodique</li><li>Communication transparente</li><li>Confidentialité des informations</li><li>Accompagnement défini à l'avance</li><li>Intervention dans toute la Tunisie</li></ul></div>
-</div></section>
-<section class="section soft" id="pourquoi-nous"><div class="container"><div class="heading"><span class="eyebrow">Nos engagements</span><h2>Pourquoi choisir VISA CONNECT ?</h2><p>Un accompagnement indépendant, humain et transparent pour avancer dans vos démarches avec méthode.</p></div>
-<div class="cards">
- <article class="card"><div class="ico">✦</div><h3>Expertise administrative</h3><p>Des conseils structurés en fonction des procédures officielles de votre destination.</p></article>
- <article class="card"><div class="ico">♧</div><h3>Conseil personnalisé</h3><p>Votre projet est étudié selon votre situation, vos besoins et votre calendrier.</p></article>
- <article class="card"><div class="ico">⌘</div><h3>100 % à distance</h3><p>Un accompagnement accessible partout en Tunisie, sans déplacement nécessaire.</p></article>
- <article class="card"><div class="ico">◇</div><h3>Transparence</h3><p>Des prestations clairement définies, sans promesse ni garantie d'obtention de visa.</p></article>
-</div></div></section>
-<section class="section" id="services"><div class="container"><div class="heading"><span class="eyebrow">Nos prestations</span><h2>Des services adaptés à chaque étape</h2><p>De la première orientation à la préparation de votre dossier, choisissez l'accompagnement correspondant à votre besoin.</p></div>
-<div class="service-grid">
- <article class="service-card"><div class="ico">⌖</div><h3>Conseil et orientation visa</h3><p>Faire le point sur votre projet et identifier les démarches correspondant à votre situation.</p><a href="services/conseil-orientation-visa.html">En savoir plus →</a></article>
- <article class="service-card"><div class="ico">▤</div><h3>Préparation du dossier</h3><p>Organiser les pièces et vérifier la cohérence des éléments de votre dossier.</p><a href="services/preparation-du-dossier.html">En savoir plus →</a></article>
- <article class="service-card"><div class="ico">◎</div><h3>Accompagnement jusqu'au dépôt</h3><p>Bénéficier d'un suivi et d'une assistance selon la prestation convenue.</p><a href="services/accompagnement-jusqu-au-depot.html">En savoir plus →</a></article>
- <article class="service-card"><div class="ico">▦</div><h3>Préparation à la prise de rendez-vous</h3><p>Être guidé dans la compréhension des étapes de prise de rendez-vous.</p><a href="services/preparation-prise-de-rendez-vous.html">En savoir plus →</a></article>
- <article class="service-card"><div class="ico">◇</div><h3>Préparation à un éventuel entretien</h3><p>Vous préparer aux questions éventuelles et à la présentation de votre projet.</p><a href="services/preparation-entretien-eventuel.html">En savoir plus →</a></article>
- <article class="service-card"><div class="ico">⌕</div><h3>Analyse d'un refus de visa</h3><p>Comprendre les motifs indiqués dans une décision de refus et les points à examiner.</p><a href="services/analyse-refus-visa.html">En savoir plus →</a></article>
-</div><div style="text-align:center;margin-top:32px"><a href="services/" class="btn">Voir tous nos services →</a></div>
-</div></section>
-<section class="section soft" id="destinations"><div class="container"><div class="heading"><span class="eyebrow">Vos projets à l'international</span><h2>Des destinations, des procédures différentes</h2><p>Nous vous aidons à vous orienter selon les exigences applicables à la destination envisagée.</p></div>
-<div class="destinations">
- <article class="destination"><div class="ico">🇪🇺</div><div><h3>Espace Schengen</h3><p>France, Italie, Allemagne, Espagne et autres pays.</p></div></article>
- <article class="destination"><div class="ico">🇨🇦</div><div><h3>Canada</h3><p>Visites touristiques et familiales.</p></div></article>
- <article class="destination"><div class="ico">🇬🇧</div><div><h3>Royaume-Uni</h3><p>Informations et préparation des dossiers.</p></div></article>
- <article class="destination"><div class="ico">🇺🇸</div><div><h3>États-Unis</h3><p>Conseils pour les démarches de visa.</p></div></article>
- <article class="destination"><div class="ico">🇹🇷</div><div><h3>Turquie</h3><p>Orientation selon votre situation et votre voyage.</p></div></article>
- <article class="destination"><div class="ico">🌏</div><div><h3>Autres destinations</h3><p>Étude de votre demande selon les règles officielles.</p></div></article>
-</div></div></section>
-<section class="section" id="methode"><div class="container"><div class="heading"><span class="eyebrow">Notre méthode</span><h2>Un parcours simple en quatre étapes</h2><p>Vous savez où vous en êtes et ce qui reste à préparer à chaque étape.</p></div>
-<div class="steps">
- <article class="step"><div class="number">01</div><h3>Votre demande</h3><p>Vous nous présentez votre projet de voyage et votre destination.</p></article>
- <article class="step"><div class="number">02</div><h3>Diagnostic</h3><p>Nous examinons vos besoins et les démarches applicables.</p></article>
- <article class="step"><div class="number">03</div><h3>Accompagnement</h3><p>Nous vous aidons à préparer votre dossier selon la prestation convenue.</p></article>
- <article class="step"><div class="number">04</div><h3>Finalisation</h3><p>Vous recevez les éléments préparés et les prochaines étapes à suivre.</p></article>
-</div></div></section>
-<section class="section consultation" id="demande"><span id="consultation"></span><div class="container"><div class="heading"><span class="eyebrow">Parlons de votre projet</span><h2>Demander un accompagnement</h2><p>Présentez-nous votre projet de voyage. Notre équipe vous recontactera.</p></div>
-<div class="form-shell"><p class="form-intro">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
+
+<!-- ACTUALITES -->
+<section class="news">
+<div class="box">
+<h2>Actualités et conseils</h2>
+
+<article class="card">
+<h3>Rendez-vous visa</h3>
+<p>Vous réservez vous-même sur la plateforme officielle. Nous vous aidons à préparer les informations nécessaires.</p>
+<a href="services/preparation-prise-de-rendez-vous.html">Lire la suite</a>
+</article>
+
+<article class="card">
+<h3>Préparer son dossier</h3>
+<p>Partez de la liste officielle des justificatifs de votre destination, puis vérifiez la cohérence des pièces.</p>
+<a href="services/preparation-du-dossier.html">Lire la suite</a>
+</article>
+
+<article class="card">
+<h3>Après un refus</h3>
+<p>Lisez les motifs indiqués dans la décision avant d'engager une nouvelle démarche.</p>
+<a href="services/analyse-refus-visa.html">Lire la suite</a>
+</article>
+</div>
+</section>
+
+<!-- A PROPOS -->
+<section id="apropos">
+<div class="box">
+<h2>Qu'est-ce que VISA CONNECT ?</h2>
+
+<p>VISA CONNECT est un bureau privé spécialisé dans le conseil, l'orientation et l'accompagnement administratif pour les demandes de visa et la mobilité internationale. Il fournit ses services aux particuliers, à distance partout en Tunisie et en présentiel.</p>
+
+<p><b>Notre expérience :</b> VISA CONNECT s'appuie sur une expérience acquise dans le traitement de dossiers de visa. Elle guide notre façon d'examiner chaque situation, d'organiser les justificatifs et de repérer les incohérences avant le dépôt.</p>
+
+<div class="grid">
+<article class="card">
+<h3>Nous analysons</h3>
+<p>Votre projet, votre destination et votre situation, pour identifier les démarches applicables.</p>
+</article>
+
+<article class="card">
+<h3>Nous préparons avec vous</h3>
+<p>La liste des justificatifs et l'organisation de votre dossier.</p>
+</article>
+
+<article class="card">
+<h3>Nous vérifions</h3>
+<p>La cohérence et la complétude des pièces au regard des exigences officielles.</p>
+</article>
+
+<article class="card">
+<h3>Nous vous accompagnons</h3>
+<p>Prise de rendez-vous, entretien éventuel, dépôt et analyse d'un refus.</p>
+</article>
+</div>
+
+<p><b>Ce que nous ne sommes pas :</b> VISA CONNECT n'est ni une ambassade, ni un consulat, ni un centre de dépôt. Nous ne délivrons pas de visa, ne vendons pas de rendez-vous et ne garantissons aucun résultat.</p>
+</div>
+</section>
+
+<!-- ENGAGEMENTS -->
+<section id="pourquoi-nous" class="soft">
+<div class="box">
+<h2>Nos engagements</h2>
+<div class="grid">
+
+<article class="card">
+<h3>Méthode</h3>
+<p>Des conseils fondés sur les procédures officielles de votre destination.</p>
+</article>
+
+<article class="card">
+<h3>Conseil personnalisé</h3>
+<p>Selon votre situation, vos besoins et votre calendrier.</p>
+</article>
+
+<article class="card">
+<h3>À distance et en présentiel</h3>
+<p>À distance partout en Tunisie, ou sur place dans notre bureau.</p>
+</article>
+
+<article class="card">
+<h3>Transparence</h3>
+<p>Des prestations définies, sans garantie d'obtention de visa.</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<div class="box">
+<h2>Nos prestations</h2>
+<div class="grid">
+
+<article class="card">
+<h3>Conseil et orientation visa</h3>
+<p>Faire le point sur votre projet et identifier les démarches correspondant à votre situation.</p>
+<a href="services/conseil-orientation-visa.html">En savoir plus</a>
+</article>
+
+<article class="card">
+<h3>Préparation du dossier</h3>
+<p>Organiser les pièces et vérifier la cohérence de votre dossier.</p>
+<a href="services/preparation-du-dossier.html">En savoir plus</a>
+</article>
+
+<article class="card">
+<h3>Accompagnement jusqu'au dépôt</h3>
+<p>Bénéficier d'un suivi selon la prestation convenue.</p>
+<a href="services/accompagnement-jusqu-au-depot.html">En savoir plus</a>
+</article>
+
+<article class="card">
+<h3>Préparation à la prise de rendez-vous</h3>
+<p>Être guidé dans les étapes de prise de rendez-vous.</p>
+<a href="services/preparation-prise-de-rendez-vous.html">En savoir plus</a>
+</article>
+
+<article class="card">
+<h3>Préparation à un éventuel entretien</h3>
+<p>Vous préparer aux questions et à la présentation de votre projet.</p>
+<a href="services/preparation-entretien-eventuel.html">En savoir plus</a>
+</article>
+
+<article class="card">
+<h3>Analyse d'un refus de visa</h3>
+<p>Comprendre les motifs de la décision et les points à examiner.</p>
+<a href="services/analyse-refus-visa.html">En savoir plus</a>
+</article>
+
+<article class="card">
+<h3>Visa visite familiale</h3>
+<p>Organiser les justificatifs d'hébergement et de lien familial.</p>
+<a href="services/visa-visite-familiale.html">En savoir plus</a>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations" class="soft">
+<div class="box">
+<h2>Destinations</h2>
+<div class="grid">
+
+<article class="card">
+<h3>🇪🇺 Espace Schengen</h3>
+<p>France, Allemagne, Italie, Espagne, Hongrie et autres pays.</p>
+</article>
+
+<article class="card">
+<h3>🇨🇦 Canada</h3>
+<p>Visites touristiques et familiales.</p>
+</article>
+
+<article class="card">
+<h3>🇬🇧 Royaume-Uni</h3>
+<p>Informations et préparation des dossiers.</p>
+</article>
+
+<article class="card">
+<h3>🇺🇸 États-Unis</h3>
+<p>Conseils pour les démarches de visa.</p>
+</article>
+
+<article class="card">
+<h3>🇹🇷 Turquie</h3>
+<p>Orientation selon votre voyage.</p>
+</article>
+
+<article class="card">
+<h3>🌏 Autres destinations</h3>
+<p>Étude selon les règles officielles.</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- METHODE -->
+<section id="methode">
+<div class="box">
+<h2>Comment ça marche ?</h2>
+<div class="grid">
+
+<article class="card">
+<h3>1. Votre demande</h3>
+<p>Vous présentez votre projet et votre destination.</p>
+</article>
+
+<article class="card">
+<h3>2. Diagnostic</h3>
+<p>Nous examinons les démarches applicables.</p>
+</article>
+
+<article class="card">
+<h3>3. Accompagnement</h3>
+<p>Nous vous aidons à préparer votre dossier.</p>
+</article>
+
+<article class="card">
+<h3>4. Finalisation</h3>
+<p>Vous recevez les éléments préparés et les prochaines étapes.</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq soft">
+<div class="box">
+<h2>Questions fréquentes</h2>
+
+<div class="narrow box">
+
+<details>
+<summary>Garantissez-vous l'obtention du visa ?</summary>
+<p>Non. La décision appartient exclusivement aux autorités compétentes.</p>
+</details>
+
+<details>
+<summary>Réservez-vous les rendez-vous ?</summary>
+<p>Non. Vous réservez depuis votre propre compte. Nous ne demandons jamais votre mot de passe.</p>
+</details>
+
+<details>
+<summary>Dois-je me déplacer ?</summary>
+<p>Non, l'accompagnement est possible à distance. Vous pouvez aussi être reçu en présentiel. Le dépôt suit les règles du consulat ou du centre concerné.</p>
+</details>
+
+</div>
+</div>
+</section>
+
+<!-- FORMULAIRE -->
+<section id="demande">
+<span id="consultation"></span>
+<div class="box narrow">
+<h2>Demander un accompagnement</h2>
+<p>Les champs marqués d'un astérisque (*) sont obligatoires.</p>
 
 <form id="visaForm">
-    <div class="form-grid">
 
-        <div class="field">
-            <label for="full_name">Nom et prénom *</label>
-            <input
-                type="text"
-                id="full_name"
-                name="full_name"
-                required
-                maxlength="150"
-                autocomplete="name"
-                placeholder="Votre nom et prénom">
-        </div>
+<label>Nom et prénom *
+<input type="text" id="full_name" name="full_name" required maxlength="150" autocomplete="name">
+</label>
 
-        <div class="field">
-            <label for="phone">Numéro de téléphone *</label>
-            <input
-                type="tel"
-                id="phone"
-                name="phone"
-                required
-                maxlength="30"
-                autocomplete="tel"
-                placeholder="Exemple : +216 XX XXX XXX">
-        </div>
+<label>Numéro de téléphone *
+<input type="tel" id="phone" name="phone" required maxlength="30" autocomplete="tel" placeholder="+216 XX XXX XXX">
+</label>
 
-        <div class="field">
-            <label for="destination">Destination souhaitée *</label>
-            <input
-                type="text"
-                id="destination"
-                name="destination"
-                list="destinationList"
-                required
-                maxlength="100"
-                autocomplete="off"
-                placeholder="Pays de destination">
+<label>Destination souhaitée *
+<input type="text" id="destination" name="destination" required maxlength="100" list="destinationList" autocomplete="off">
+</label>
 
-            <datalist id="destinationList">
-                <option value="Allemagne">
-                <option value="Arabie saoudite">
-                <option value="Australie">
-                <option value="Belgique">
-                <option value="Canada">
-                <option value="Chine">
-                <option value="Corée du Sud">
-                <option value="Égypte">
-                <option value="Émirats arabes unis">
-                <option value="Espagne">
-                <option value="États-Unis">
-                <option value="France">
-                <option value="Hongrie">
-                <option value="Italie">
-                <option value="Japon">
-                <option value="Malaisie">
-                <option value="Maroc">
-                <option value="Pays-Bas">
-                <option value="Portugal">
-                <option value="Royaume-Uni">
-                <option value="Suisse">
-                <option value="Thaïlande">
-                <option value="Turquie">
-                <option value="Autre destination">
-            </datalist>
-        </div>
+<datalist id="destinationList">
+<option value="Allemagne">
+<option value="Arabie saoudite">
+<option value="Australie">
+<option value="Belgique">
+<option value="Canada">
+<option value="Chine">
+<option value="Corée du Sud">
+<option value="Égypte">
+<option value="Émirats arabes unis">
+<option value="Espagne">
+<option value="États-Unis">
+<option value="France">
+<option value="Hongrie">
+<option value="Italie">
+<option value="Japon">
+<option value="Malaisie">
+<option value="Maroc">
+<option value="Pays-Bas">
+<option value="Portugal">
+<option value="Royaume-Uni">
+<option value="Suisse">
+<option value="Thaïlande">
+<option value="Turquie">
+<option value="Autre destination">
+</datalist>
 
-        <div class="field">
-            <label for="travel_reason">Motif du voyage *</label>
-            <select id="travel_reason" name="travel_reason" required>
-                <option value="">Choisissez le motif du voyage</option>
-                <option value="Tourisme">Tourisme</option>
-                <option value="Visite familiale">Visite familiale</option>
-                <option value="Affaires">Affaires</option>
-                <option value="Études">Études</option>
-                <option value="Travail">Travail</option>
-                <option value="Transit">Transit</option>
-                <option value="Autre">Autre motif</option>
-            </select>
-        </div>
+<label>Motif du voyage *
+<select id="travel_reason" name="travel_reason" required>
+<option value="">Choisissez le motif du voyage</option>
+<option>Tourisme</option>
+<option>Visite familiale</option>
+<option>Affaires</option>
+<option>Études</option>
+<option>Travail</option>
+<option>Transit</option>
+<option value="Autre">Autre motif</option>
+</select>
+</label>
 
-        <div class="field full">
-            <label for="message">Message complémentaire (facultatif)</label>
-            <textarea
-                id="message"
-                name="message"
-                rows="4"
-                placeholder="Présentez brièvement votre projet ou posez votre question..."></textarea>
-        </div>
+<label>Message complémentaire (facultatif)
+<textarea id="message" name="message" rows="4"></textarea>
+</label>
 
-    </div>
+<label class="consent">
+<input type="checkbox" required>
+J'accepte la <a href="politique-confidentialite.html">politique de confidentialité</a>. *
+</label>
 
-    <p class="form-note">
-        Vos informations sont utilisées uniquement pour traiter votre demande
-        de premier contact. Les documents nécessaires seront demandés
-        ultérieurement si un accompagnement est engagé.
-    </p>
+<p id="formMessage" role="status" aria-live="polite"></p>
 
-    <p id="formMessage" role="status" aria-live="polite"></p>
+<button type="submit" class="btn">Être rappelé par un conseiller</button>
 
-    <div class="form-actions">
-        <button type="submit" class="btn">
-            Être rappelé par un conseiller
-        </button>
-    </div>
 </form>
-
-</div>
 </div>
 </section>
-<section class="contact" id="contact"><div class="container"><span class="eyebrow">Une question ?</span><h2>Parlons de votre projet de voyage.</h2><p>Contactez VISA CONNECT pour obtenir des renseignements sur nos services de conseil et d'accompagnement.</p><a href="https://wa.me/21694182441?text=Bonjour%2C%20je%20souhaite%20obtenir%20des%20renseignements%20sur%20vos%20services%20de%20visa." class="btn" target="_blank" rel="noopener noreferrer">Contacter VISA CONNECT sur WhatsApp</a></div></section>
-</main>
-<footer>
-<p class="brand">VISA CONNECT</p>
-<p>© 2026 VISA CONNECT. Tous droits réservés.</p>
-<p>Service privé de conseil et d'accompagnement administratif.</p>
-<p>Aucune garantie d'obtention de visa. La décision appartient exclusivement aux autorités compétentes.</p>
-<div class="footer-links">
-<a href="#accueil">Accueil</a>
-<a href="services/">Nos services</a>
-<a href="mentions-legales.html">Mentions légales</a>
-<a href="politique-confidentialite.html">Politique de confidentialité</a>
+
+<!-- CONTACT -->
+<section id="contact" class="dark">
+<div class="box">
+<h2>Une question ?</h2>
+<a class="btn" href="https://wa.me/21694182441?text=Bonjour%2C%20je%20souhaite%20des%20renseignements%20sur%20vos%20services%20de%20visa." target="_blank" rel="noopener">Nous écrire sur WhatsApp</a>
 </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+<p><b>VISA CONNECT</b>, bureau privé de conseil et d'accompagnement administratif.</p>
+
+<p>Aucune garantie d'obtention de visa. La décision appartient exclusivement aux autorités compétentes.</p>
+
+<p>
+Téléphone : <a href="tel:+21629317169">29 317 169</a> |
+WhatsApp : <a href="https://wa.me/21694182441?text=Bonjour%2C%20je%20souhaite%20des%20renseignements%20sur%20vos%20services%20de%20visa.">94 182 441</a>
+</p>
+
+<p>
+<a href="services/">Nos services</a> |
+<a href="mentions-legales.html">Mentions légales</a> |
+<a href="politique-confidentialite.html">Politique de confidentialité</a>
+</p>
+
+<p>© 2026 VISA CONNECT. Tous droits réservés.</p>
 </footer>
-<a class="whatsapp-float" href="https://wa.me/21694182441?text=Bonjour%2C%20je%20souhaite%20obtenir%20des%20renseignements%20sur%20vos%20services%20de%20visa." target="_blank" rel="noopener noreferrer" aria-label="Contacter VISA CONNECT sur WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8C7.6.8.8 7.6.8 16c0 2.7.7 5.3 2.1 7.6L.7 31.3l7.9-2.1c2.2 1.2 4.7 1.8 7.4 1.8 8.4 0 15.2-6.8 15.2-15.2S24.4.8 16 .8zm0 27.5c-2.3 0-4.5-.6-6.4-1.8l-.5-.3-4.7 1.2 1.2-4.6-.3-.5C4 20.4 3.4 18.2 3.4 16 3.4 9 9 3.4 16 3.4S28.6 9 28.6 16 23 28.3 16 28.3z"/></svg></a>
+
+<a class="wa" href="https://wa.me/21694182441?text=Bonjour%2C%20je%20souhaite%20des%20renseignements%20sur%20vos%20services%20de%20visa." target="_blank" rel="noopener">WhatsApp</a>
+
 <script>
-const visaForm=document.getElementById("visaForm");
 
-if (visaForm) {
-    visaForm.addEventListener("submit", async function(event) {
-        event.preventDefault();
+// FORMULAIRE DE CONSULTATION
+const form=document.getElementById("visaForm");
 
-        const submitButton = visaForm.querySelector('button[type="submit"]');
-        const status = document.getElementById("formMessage");
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
 
-        submitButton.disabled = true;
-        submitButton.textContent = "Envoi en cours...";
-        status.textContent = "";
+  const b=form.querySelector('button[type="submit"]');
+  const s=document.getElementById("formMessage");
 
-        try {
-            const response = await fetch("./api/submit-consultation.php", {
-                method: "POST",
-                body: new FormData(visaForm)
-            });
+  b.disabled=true;
+  b.textContent="Envoi en cours...";
+  s.textContent="";
 
-            const result = await response.json();
-
-            if (!response.ok || !result.success) {
-                throw new Error(result.message || "Impossible d'enregistrer votre demande.");
-            }
-
-            status.textContent = "Votre demande a bien été enregistrée. Un conseiller VISA CONNECT vous contactera prochainement.";
-            status.style.color = "green";
-
-            visaForm.reset();
-
-        } catch (error) {
-            status.textContent = error.message || "Une erreur est survenue. Veuillez réessayer.";
-            status.style.color = "red";
-
-        } finally {
-            submitButton.disabled = false;
-            submitButton.textContent = "Être rappelé par un conseiller";
-        }
+  try{
+    const r=await fetch("./api/submit-consultation.php",{
+      method:"POST",
+      body:new FormData(form)
     });
-}
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./service-worker.js").catch(error=>console.error("PWA error:",error));});}
-document.addEventListener("DOMContentLoaded",()=>{const dropdown=document.querySelector(".dropdown"),toggle=document.querySelector(".dropdown-toggle");if(!dropdown||!toggle)return;toggle.addEventListener("click",()=>{const open=dropdown.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));});document.addEventListener("click",event=>{if(!dropdown.contains(event.target)){dropdown.classList.remove("open");toggle.setAttribute("aria-expanded","false");}});document.addEventListener("keydown",event=>{if(event.key==="Escape"){dropdown.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.focus();}});});
-document.addEventListener("DOMContentLoaded",()=>{
-  const menuButton=document.querySelector(".mobile-menu-toggle");
-  const headerRight=document.querySelector(".header-right");
 
-  if(!menuButton||!headerRight)return;
+    const d=await r.json();
 
-  function closeMobileMenu(){
-    headerRight.classList.remove("mobile-open");
-    menuButton.setAttribute("aria-expanded","false");
-    menuButton.setAttribute("aria-label","Ouvrir le menu");
-    menuButton.textContent="☰";
+    if(!r.ok||!d.success)
+      throw new Error(d.message||"Impossible d'enregistrer votre demande.");
+
+    s.textContent="Votre demande a bien été enregistrée. Un conseiller VISA CONNECT vous contactera prochainement.";
+    s.style.color="green";
+    form.reset();
+
+  }catch(err){
+    s.textContent=err.message||"Une erreur est survenue. Veuillez réessayer.";
+    s.style.color="red";
+
+  }finally{
+    b.disabled=false;
+    b.textContent="Être rappelé par un conseiller";
   }
-
-  menuButton.addEventListener("click",()=>{
-    const isOpen=headerRight.classList.toggle("mobile-open");
-
-    menuButton.setAttribute("aria-expanded",String(isOpen));
-    menuButton.setAttribute(
-      "aria-label",
-      isOpen?"Fermer le menu":"Ouvrir le menu"
-    );
-    menuButton.textContent=isOpen?"×":"☰";
-  });
-
-  headerRight.querySelectorAll("nav a").forEach(link=>{
-    link.addEventListener("click",closeMobileMenu);
-  });
-
-  document.addEventListener("keydown",event=>{
-    if(event.key==="Escape")closeMobileMenu();
-  });
 });
-const revealElements=document.querySelectorAll(".card,.service-card,.destination,.step,.heading,.about-panel,.about-copy");
-if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}});},{threshold:.12});revealElements.forEach(el=>{el.classList.add("reveal");observer.observe(el);});}else{revealElements.forEach(el=>el.classList.add("visible"));}
+
+// MENU MOBILE
+const menu=document.getElementById("menu");
+const nav=document.getElementById("nav");
+
+const setMenu=o=>{
+  nav.classList.toggle("open",o);
+  menu.setAttribute("aria-expanded",o);
+};
+
+menu.onclick=()=>setMenu(!nav.classList.contains("open"));
+
+nav.querySelectorAll("a").forEach(a=>a.onclick=()=>{
+  setMenu(false);
+  nav.querySelector("details").open=false;
+});
+
+// SERVICE WORKER
+if("serviceWorker" in navigator)
+  addEventListener("load",()=>{
+    navigator.serviceWorker.register("./service-worker.js").catch(console.error);
+  });
+
+// SLIDER AUTOMATIQUE
+const sl=[...document.querySelectorAll(".s")];
+const dt=[...document.querySelectorAll(".dots button")];
+
+let cur=0;
+let timer;
+
+function show(i){
+  cur=i;
+
+  sl.forEach((e,k)=>e.classList.toggle("on",k===i));
+  dt.forEach((e,k)=>e.classList.toggle("on",k===i));
+
+  clearTimeout(timer);
+
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+    timer=setTimeout(()=>show((i+1)%sl.length),6000);
+  }
+}
+
+dt.forEach((d,i)=>d.onclick=()=>show(i));
+
+show(0);
+
 </script>
+
 </body>
 </html>
