@@ -26,6 +26,14 @@ nav details{position:relative}
 nav details div{position:absolute;top:30px;left:0;width:280px;background:#0A1427;border:1px solid #D7B978;padding:8px}
 nav details a{display:block;padding:7px}
 #menu{display:none;background:none;color:#F0D9A5;border:1px solid #D7B978;border-radius:6px;font-size:1.5rem;width:44px;height:44px}
+
+#menuBackdrop{display:none}
+@media(max-width:900px){
+  #menuBackdrop.active{display:block;position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.12);touch-action:pan-y}
+  header{z-index:10}
+  header .box{position:relative;z-index:11}
+}
+
 .btn{display:inline-block;margin:6px;padding:13px 22px;border:1px solid #D7B978;border-radius:7px;background:#D7B978;color:#0A1427;font:700 1rem inherit;text-decoration:none;cursor:pointer}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(245px,1fr))}
 .card{background:#fff;border:1px solid #E5E9EF;border-radius:12px;padding:22px}
@@ -118,6 +126,8 @@ footer a{color:#F0D9A5}
     </nav>
   </div>
 </header>
+<div id="menuBackdrop" aria-hidden="true"></div>
+
 
 <main>
 <section class="slider" id="accueil" style="padding:0">
@@ -269,49 +279,34 @@ form.addEventListener("submit",async e=>{
 });
 
 const menu=document.getElementById("menu"),nav=document.getElementById("nav");
+const menuBackdrop=document.getElementById("menuBackdrop");
 const serviceMenus=[...nav.querySelectorAll("details")];
 
 const setMenu=o=>{
   nav.classList.toggle("open",o);
   menu.setAttribute("aria-expanded",o ? "true" : "false");
+  menuBackdrop.classList.toggle("active",o);
   if(!o)serviceMenus.forEach(item=>item.open=false);
 };
 
-const closeNavigation=()=>{
-  setMenu(false);
-};
+const closeNavigation=()=>setMenu(false);
 
-/* Le bouton hamburger ouvre ou ferme le menu sans déclencher le clic extérieur. */
 menu.addEventListener("click",e=>{
   e.preventDefault();
   e.stopPropagation();
   setMenu(!nav.classList.contains("open"));
 });
 
-/*
- * Sur téléphone, pointerdown est détecté dès le toucher.
- * La phase capture permet de fermer le menu même si un autre élément
- * de la page intercepte ensuite le clic.
- */
-document.addEventListener("pointerdown",e=>{
-  if(!nav.classList.contains("open"))return;
-  if(nav.contains(e.target)||menu.contains(e.target))return;
-  closeNavigation();
-},true);
+/* Toute pression sur le fond extérieur ferme le menu et ses sous-menus. */
+menuBackdrop.addEventListener("click",closeNavigation);
+menuBackdrop.addEventListener("touchend",closeNavigation,{passive:true});
 
-/* Compatibilité avec les navigateurs tactiles plus anciens. */
-document.addEventListener("touchstart",e=>{
-  if(!nav.classList.contains("open"))return;
-  if(nav.contains(e.target)||menu.contains(e.target))return;
-  closeNavigation();
-},{capture:true,passive:true});
-
-/* Fermer le menu après le choix d'une rubrique. */
+/* Un lien sélectionné ferme également le menu. */
 nav.querySelectorAll("a").forEach(a=>{
   a.addEventListener("click",closeNavigation);
 });
 
-/* Fermer aussi avec la touche Échap. */
+/* La touche Échap ferme le menu. */
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&nav.classList.contains("open"))closeNavigation();
 });
